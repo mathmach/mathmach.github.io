@@ -77,6 +77,12 @@ test('collection lengths match exactly across all locales', () => {
       translations.en.methodology.workflow.stages.length
     );
     assert.strictEqual(translations[loc].tech.categories.length, translations.en.tech.categories.length);
+    for (let i = 0; i < translations.en.tech.categories.length; i++) {
+      assert.strictEqual(
+        translations[loc].tech.categories[i].items.length,
+        translations.en.tech.categories[i].items.length
+      );
+    }
     assert.strictEqual(translations[loc].docs.c2.items.length, translations.en.docs.c2.items.length);
     assert.strictEqual(translations[loc].hero.stats.length, translations.en.hero.stats.length);
   }
