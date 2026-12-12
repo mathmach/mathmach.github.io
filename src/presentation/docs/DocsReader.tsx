@@ -174,13 +174,13 @@ export const DocsReader: React.FC<DocsReaderProps> = ({ lang }) => {
         borderWidth={1}
         className="w-full shadow-2xl"
       >
-        <div className="flex flex-col md:flex-row min-h-[680px] lg:min-h-[720px]">
+        <div className="flex flex-col md:flex-row md:h-[740px] lg:h-[800px]">
           <aside
             className={`${
               mobileDrawerOpen ? 'flex' : 'hidden'
-            } md:flex flex-col w-full md:w-72 lg:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[var(--card-border)] bg-[var(--glass-tint)] p-4 sm:p-5`}
+            } md:flex flex-col w-full md:w-72 lg:w-80 md:h-full min-h-0 shrink-0 border-b md:border-b-0 md:border-r border-[var(--card-border)] bg-[var(--glass-tint)] p-4 sm:p-5`}
           >
-            <div className="relative mb-4 rounded-xl liquid-input">
+            <div className="relative mb-4 shrink-0 rounded-xl liquid-input">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 type="text"
@@ -202,7 +202,7 @@ export const DocsReader: React.FC<DocsReaderProps> = ({ lang }) => {
               )}
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-5 pr-1 max-h-[420px] md:max-h-[600px] custom-scrollbar">
+            <div className="flex-1 min-h-0 overflow-y-auto space-y-5 pr-1 max-h-[420px] md:max-h-none custom-scrollbar">
               {architectureDocs.length > 0 && (
                 <div>
                   <div className="text-[10px] font-bold tracking-widest text-muted uppercase px-2 mb-2">
@@ -265,8 +265,8 @@ export const DocsReader: React.FC<DocsReaderProps> = ({ lang }) => {
             </div>
           </aside>
 
-          <main className="flex-1 flex flex-col min-w-0 p-5 sm:p-8 lg:p-10">
-            <div className="border-b border-[var(--card-border)] pb-5 mb-6">
+          <main className="flex-1 flex flex-col min-w-0 min-h-0 p-5 sm:p-8 sm:pb-5 lg:p-10 lg:pb-5">
+            <div className="shrink-0 border-b border-[var(--card-border)] pb-5 mb-6">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <LiquidPill variant="accent" size="sm" className="font-mono uppercase tracking-wider">
                   {selectedDoc.category} {uiText.standard}
@@ -280,7 +280,7 @@ export const DocsReader: React.FC<DocsReaderProps> = ({ lang }) => {
               <p className="text-xs sm:text-sm text-muted">{selectedDoc.subtitle}</p>
             </div>
 
-            <div className="flex-1 overflow-y-auto overflow-x-hidden min-w-0 max-w-full max-h-[550px] lg:max-h-[620px] pr-2 custom-scrollbar">
+            <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden min-w-0 max-w-full max-h-[550px] md:max-h-none pr-2 custom-scrollbar">
               {loading && (
                 <div className="flex flex-col items-center justify-center h-64 gap-3 text-muted">
                   <Loader2 size={24} className="animate-spin text-[var(--accent)]" />
