@@ -1,7 +1,30 @@
 import type { LucideIcon } from 'lucide-react';
-import { Activity, Cpu, FlaskConical, GitBranch, Layers, Radar, Search, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  Activity,
+  Container,
+  Cpu,
+  FlaskConical,
+  Gauge,
+  GitBranch,
+  Layers,
+  Lock,
+  Radar,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 
-export const PILLAR_ICONS: LucideIcon[] = [Layers, ShieldCheck, Activity, GitBranch, Cpu, Radar];
+export const PILLAR_ICONS: LucideIcon[] = [
+  Layers,
+  ShieldCheck,
+  Activity,
+  GitBranch,
+  Cpu,
+  Radar,
+  Lock,
+  Container,
+  Gauge,
+];
 
 export const PILLAR_FALLBACK_ICON: LucideIcon = Sparkles;
 

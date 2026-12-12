@@ -45,8 +45,8 @@ Every agent and developer working on this codebase must strictly adhere to the a
    - Sizing and queuing must obey Little's Law ($L = \lambda W$) and Neil Gunther's USL to prevent bufferbloat and retrograde throughput.
    - Follow ISO/IEC/IEEE 15288 lifecycle processes, Boehm's V&V ("building the product right" vs "building the right product"), and Avizienis's dependability taxonomy.
 
-5. **Clean Architecture, Distributed Systems & Storage Theory (`docs/architecture/`):**
-   - Follow `clean-architecture-and-ddd.md`, `hexagonal-ports-and-adapters.md`, `distributed-resilience-patterns.md`, `distributed-systems-theory.md` (CAP, PACELC, FLP, 8 Fallacies, Vector Clocks, End-to-End Principle), and `database-internals-and-transaction-theory.md` (B+ Tree vs. LSM, ARIES, Isolation Anomalies, SSI).
+5. **Clean Architecture, Distributed Systems, Security, Containers & Scalability (`docs/architecture/`):**
+   - Follow `clean-architecture-and-ddd.md`, `hexagonal-ports-and-adapters.md`, `distributed-resilience-patterns.md`, `distributed-systems-theory.md` (CAP, PACELC, FLP, 8 Fallacies, Vector Clocks, End-to-End Principle), `database-internals-and-transaction-theory.md` (B+ Tree vs. LSM, ARIES, Isolation Anomalies, SSI), `security-network-and-data-protection.md` (Zero Trust, TLS/mTLS, OWASP ASVS, DLP, Envelope Encryption), `containers-docker-and-cicd-infrastructure.md` (hardened OCI containers, IaC, CI/CD, Expand-and-Contract), `scalability-and-high-throughput-architecture.md` (stateless scale-out, consistent hashing, stampede-safe caching, sharding, backpressure), and `frontend-performance-and-web-vitals.md` (CRP, Core Web Vitals, code splitting, RUM).
 
 ---
 

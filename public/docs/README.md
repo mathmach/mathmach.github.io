@@ -58,6 +58,14 @@ This knowledge base compiles the software architecture, distributed systems resi
   Branching topologies, ephemeral feature branches ($\le 48\text{h}$), three concentric quality rings (pre-commit, CI, CD), secrets sanitization with Gitleaks, and conventional PR convergence gates.
 - **[Automated Testing Strategy & Verification Architecture](architecture/automated-testing-strategy.md):**  
   Boehm verification vs. validation, testing trophy/pyramid taxonomy (Unit, Integration, E2E), Gerard Meszaros test double taxonomy, hexagonal boundary isolation, and unidirectional coverage ratchets.
+- **[Network Security, Application Hardening & Data Leak Prevention](architecture/security-network-and-data-protection.md):**  
+  Zero Trust Architecture (NIST SP 800-207), Saltzer & Schroeder principles, TLS 1.3/mTLS (SPIFFE), micro-segmentation & SSRF egress blocks, OWASP ASVS, anti-scraping defenses, Envelope Encryption (KMS/DEK), telemetry PII scrubbing, LGPD/GDPR, and STRIDE threat modeling.
+- **[Containers, Docker Infrastructure & Automated CI/CD Delivery](architecture/containers-docker-and-cicd-infrastructure.md):**  
+  Linux namespaces/cgroups/OverlayFS primitives, hardened multi-stage non-root Dockerfiles, graceful `SIGTERM` draining, Twelve-Factor parity, Kubernetes probes/PDBs, declarative IaC, SBOM/Cosign attestation, Blue-Green/Canary/Feature-Flag deployments, and Expand-and-Contract zero-downtime DB migrations.
+- **[Scalability & High-Throughput Systems Architecture](architecture/scalability-and-high-throughput-architecture.md):**  
+  AKF Scale Cube & stateless compute bounds (Little's Law & Gunther USL), L4/L7 load balancing (P2C), Consistent Hashing with virtual nodes, multi-tier caching & stampede/penetration guards, transaction connection pooling, read replicas/sharding, bounded backpressure, and KEDA/HPA autoscaling.
+- **[Frontend Performance, Critical Rendering Path & Core Web Vitals](architecture/frontend-performance-and-web-vitals.md):**  
+  Browser Critical Rendering Path ($16.67\text{ ms}$ frame budget), Long Task elimination, Core Web Vitals ($\text{LCP}, \text{INP}, \text{CLS}, \text{TTFB}$), RAIL model, ESM code splitting, immutable content-hashed caching, $\mathcal{O}(k)$ list virtualization, GPU cleanup, and RUM $\mathcal{P}_{75}$ verification.
 
 ---
 
@@ -82,7 +90,11 @@ docs/
 │   ├── observability-and-evidence-based-decisions.md # OpenTelemetry, 4 Golden Signals, RED/USE, SLOs & Canary
 │   ├── engineering-quality-and-invariants.md       # Quality Ratchets, Zero Fallback Debt & Complexity Ceilings
 │   ├── gitflow-and-branching-strategy.md           # Branching Topologies, 3 Quality Rings & Gitleaks
-│   └── automated-testing-strategy.md               # Testing Trophy, Meszaros Doubles & Coverage Ratchets
+│   ├── automated-testing-strategy.md               # Testing Trophy, Meszaros Doubles & Coverage Ratchets
+│   ├── security-network-and-data-protection.md     # Zero Trust, TLS/mTLS, OWASP ASVS, DLP & Envelope Encryption
+│   ├── containers-docker-and-cicd-infrastructure.md# OCI/Docker Hardening, IaC, CI/CD & Expand-Contract Deploys
+│   ├── scalability-and-high-throughput-architecture.md # Consistent Hashing, Caching, Sharding & Autoscaling
+│   └── frontend-performance-and-web-vitals.md    # CRP, Core Web Vitals (LCP/INP/CLS), Code Splitting & RUM
 └── README.md                                       # Master Architecture & Scientific Portal
 ```
 

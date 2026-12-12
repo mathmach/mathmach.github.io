@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { PILLAR_ICONS, WORKFLOW_ICONS } from '../../src/domain/constants.ts';
 import { type Lang, translations } from '../../src/i18n.ts';
 
 function extractKeyPaths(obj: Record<string, unknown>, prefix = ''): string[] {
@@ -71,8 +72,18 @@ test('collection lengths match exactly across all locales', () => {
   for (const loc of locales) {
     assert.strictEqual(translations[loc].exp.jobs.length, translations.en.exp.jobs.length);
     assert.strictEqual(translations[loc].methodology.pillars.length, translations.en.methodology.pillars.length);
-    assert.strictEqual(translations[loc].methodology.workflow.length, translations.en.methodology.workflow.length);
+    assert.strictEqual(
+      translations[loc].methodology.workflow.stages.length,
+      translations.en.methodology.workflow.stages.length
+    );
     assert.strictEqual(translations[loc].tech.categories.length, translations.en.tech.categories.length);
+    assert.strictEqual(translations[loc].docs.c2.items.length, translations.en.docs.c2.items.length);
     assert.strictEqual(translations[loc].hero.stats.length, translations.en.hero.stats.length);
   }
+});
+
+test('methodology icon registries cover all configured pillars and workflow stages', () => {
+  assert.strictEqual(translations.en.methodology.pillars.length, 9);
+  assert.ok(PILLAR_ICONS.length >= translations.en.methodology.pillars.length);
+  assert.ok(WORKFLOW_ICONS.length >= translations.en.methodology.workflow.stages.length);
 });

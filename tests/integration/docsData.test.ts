@@ -57,15 +57,39 @@ test('every registered document file exists in repository and public distributio
     for (const item of DOCS_INDEX[lang]) {
       const canonicalDocPath = path.resolve(projectRoot, 'docs', item.file);
       assert.ok(fs.existsSync(canonicalDocPath), `Canonical doc file missing: ${canonicalDocPath}`);
+      assert.ok(fs.readFileSync(canonicalDocPath, 'utf8').trim().length > 0);
 
       const localizedPublicPath = path.resolve(projectRoot, 'public/docs', lang, item.file);
       const fallbackPublicPath = path.resolve(projectRoot, 'public/docs', item.file);
 
-      const publicExists = fs.existsSync(localizedPublicPath) || fs.existsSync(fallbackPublicPath);
       assert.ok(
-        publicExists,
-        `Public mirror missing for ${item.id} (${lang}): checked ${localizedPublicPath} and ${fallbackPublicPath}`
+        fs.existsSync(localizedPublicPath),
+        `Localized public mirror missing for ${item.id} (${lang}): ${localizedPublicPath}`
       );
+      assert.ok(fs.readFileSync(localizedPublicPath, 'utf8').trim().length > 0);
+      assert.ok(fs.existsSync(fallbackPublicPath), `Public mirror missing for ${item.id}: ${fallbackPublicPath}`);
+      assert.ok(fs.readFileSync(fallbackPublicPath, 'utf8').trim().length > 0);
+    }
+  }
+});
+
+test('new infrastructure, security, and scalability docs exist across locales without raw mermaid fences', () => {
+  const languages: Lang[] = ['en', 'pt', 'es'];
+  const requiredIds = [
+    'security-network-data',
+    'containers-cicd-infra',
+    'scalability-architecture',
+    'frontend-web-vitals',
+  ];
+
+  for (const lang of languages) {
+    const byId = new Map(DOCS_INDEX[lang].map((item: DocItem) => [item.id, item]));
+    for (const requiredId of requiredIds) {
+      const entry = byId.get(requiredId);
+      assert.ok(entry, `Missing required doc ${requiredId} for locale ${lang}`);
+      const localizedPath = path.resolve(projectRoot, 'public/docs', lang, entry.file);
+      const content = fs.readFileSync(localizedPath, 'utf8');
+      assert.ok(!/```mermaid/i.test(content), `Unsupported mermaid fence found in ${localizedPath}`);
     }
   }
 });

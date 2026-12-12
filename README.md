@@ -35,6 +35,10 @@ The documentation catalog below reflects the concepts, patterns, and principles 
 - **[Engineering Quality Invariants](docs/architecture/engineering-quality-and-invariants.md):** Zero Fallback Debt (7 golden rules), Zero Orphan Surfaces, and Cognitive Complexity Ceilings ($\le 15$).
 - **[GitFlow & Branching Strategy](docs/architecture/gitflow-and-branching-strategy.md):** Ephemeral branches ($\le 48\text{h}$), Three Concentric Quality Rings (pre-commit, CI, CD), secrets sanitization with Gitleaks, and conventional PR convergence gates.
 - **[Automated Testing Strategy](docs/architecture/automated-testing-strategy.md):** Boehm verification vs. validation, testing trophy/pyramid taxonomy (Unit, Integration, E2E), Gerard Meszaros test double taxonomy, hexagonal boundary isolation, and unidirectional coverage ratchets.
+- **[Network Security, App Hardening & DLP](docs/architecture/security-network-and-data-protection.md):** Zero Trust Architecture (NIST SP 800-207), Saltzer & Schroeder protection principles, TLS 1.3/mTLS, SSRF egress controls, OWASP ASVS, anti-scraping, KMS Envelope Encryption, PII telemetry scrubbing, and STRIDE threat modeling.
+- **[Containers, Docker & Automated CI/CD Infrastructure](docs/architecture/containers-docker-and-cicd-infrastructure.md):** Linux namespaces/cgroups/OverlayFS, hardened non-root multi-stage Docker builds, IaC immutability, SBOM/Cosign supply-chain attestation, Blue-Green/Canary rollouts, and Expand-and-Contract DB migrations.
+- **[Scalability & High-Throughput Architecture](docs/architecture/scalability-and-high-throughput-architecture.md):** AKF Scale Cube, stateless scale-out, L4/L7 load balancing (P2C), Consistent Hashing, multi-tier caching with stampede protection, connection pooling, sharding, bounded backpressure, and KEDA/HPA autoscaling.
+- **[Frontend Performance & Core Web Vitals](docs/architecture/frontend-performance-and-web-vitals.md):** Critical Rendering Path ($16.67\text{ ms}$ frame budget), Core Web Vitals (LCP, INP, CLS, TTFB), RAIL model, ESM code splitting, immutable asset caching, $\mathcal{O}(k)$ list virtualization, WebGL/GPU disposal, and RUM $\mathcal{P}_{75}$.
 
 ### 🔬 Epistemology & Foundations (`docs/foundation/`)
 - **[Systems Engineering & Dependability](docs/foundation/systems-engineering-and-dependability.md):** ISO/IEC/IEEE 15288:2023, Boehm V&V formalism (1981), Pugh Selection Matrix, and Avizienis taxonomy.
@@ -78,6 +82,15 @@ Below are the seminal academic papers, books, and international standards that f
 | **Brun et al. (2011)** | *Proactive Detection of Collaboration Conflicts* | Empirical Software Engineering | [ACM SIGSOFT ESEC/FSE (DOI: 10.1145/2025113.2025139)](https://doi.org/10.1145/2025113.2025139) |
 | **Mike Cohn (2009)** | *Succeeding with Agile: Software Development Using Scrum (The Test Pyramid)* | Verification Architecture | [Mountain Goat / Martin Fowler](https://martinfowler.com/bliki/TestPyramid.html) |
 | **Gerard Meszaros (2007)** | *xUnit Test Patterns: Refactoring Test Code (Test Doubles Taxonomy)* | Software Verification & Testing | [Addison-Wesley (ISBN: 978-0131495050)](https://martinfowler.com/books/meszaros.html) |
+| **Saltzer & Schroeder (1975)** | *The Protection of Information in Computer Systems* | Computer & Network Security | [Proceedings of the IEEE (DOI: 10.1109/PROC.1975.9939)](https://doi.org/10.1109/PROC.1975.9939) |
+| **Rose et al. / NIST SP 800-207 (2020)** | *Zero Trust Architecture* | Network & Identity Security | [NIST (DOI: 10.6028/NIST.SP.800-207)](https://doi.org/10.6028/NIST.SP.800-207) |
+| **Humble & Farley (2010)** | *Continuous Delivery: Reliable Software Releases* | Automated CI/CD & Release Engineering | [Addison-Wesley (ISBN: 978-0321601919)](https://continuousdelivery.com/) |
+| **Forsgren, Humble & Kim (2018)** | *Accelerate: The Science of Lean Software and DevOps* | DevOps & DORA Delivery Performance | [IT Revolution (ISBN: 978-1942788331)](https://itrevolution.com/product/accelerate/) |
+| **Burns et al. (2016)** | *Borg, Omega, and Kubernetes* | Container Orchestration & Clusters | [ACM Queue (DOI: 10.1145/2898442)](https://doi.org/10.1145/2898442) |
+| **Karger et al. (1997)** | *Consistent Hashing and Random Trees* | Distributed Caching & Load Balancing | [ACM STOC '97 (DOI: 10.1145/258533.258660)](https://doi.org/10.1145/258533.258660) |
+| **Martin Kleppmann (2017)** | *Designing Data-Intensive Applications* | Scalable Storage & Distributed Data | [O'Reilly Media (ISBN: 978-1449373320)](https://dataintensive.net/) |
+| **Ilya Grigorik (2013)** | *High Performance Browser Networking* | Web Performance & Network Protocols | [O'Reilly Media (ISBN: 978-1449344764)](https://hpbn.co/) |
+| **W3C Web Performance WG** | *Navigation Timing, LCP, INP & Layout Instability Specs* | Core Web Vitals & Browser Telemetry | [W3C / web.dev/vitals](https://web.dev/articles/vitals) |
 
 
 ---
