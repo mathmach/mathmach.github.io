@@ -1,6 +1,6 @@
-# 🛡️ Engineering Quality Invariants & Quality Ratchets
+# Engineering Quality Invariants & Quality Ratchets
 
-This document codifies the mandatory quality standards, automated ratchets, and architectural invariants governing this repository. Every human contributor and AI agent must adhere strictly to these rules on every commit.
+This document codifies the mandatory quality standards, automated ratchets, and architectural invariants governing this repository. All contributions to this repository must satisfy these checks on every commit.
 
 ---
 
@@ -118,15 +118,15 @@ npm test
 
 > *"Every piece of knowledge must have a single, unambiguous, authoritative representation within a system."* — Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1999)
 
-Code duplication is the single most pervasive vector for **inconsistency faults** (Avizienis et al., 2004). When a domain rule, algorithm, or data transformation exists in $n$ identical copies, a corrective change applied to fewer than $n$ sites produces a **divergence fault** — a latent defect whose activation probability approaches certainty as system evolution continues. Empirical clone-detection research (Roy, Cordy & Koschke, 2009; Kamiya et al., 2002) demonstrates that duplicated fragments account for 5–20% of large codebases and are responsible for a disproportionate share of regression defects.
+Code duplication is the single most pervasive vector for **inconsistency faults** (Avizienis et al., 2004). When a domain rule, algorithm, or data transformation exists in $n$ identical copies, a corrective change applied to fewer than $n$ sites produces a **divergence fault**, a latent defect whose activation probability approaches certainty as system evolution continues. Empirical clone-detection research (Roy, Cordy & Koschke, 2009; Kamiya et al., 2002) demonstrates that duplicated fragments account for 5–20% of large codebases and are responsible for a disproportionate share of regression defects.
 
 ### 8.1 Theoretical Foundation
 
 The DRY principle is grounded in **information-theoretic redundancy minimization** and Myers' coupling taxonomy:
 
-- **Single Point of Truth (SPOT):** Every discrete piece of domain knowledge — a business rule, a validation constraint, a transformation formula, a configuration schema — must be defined exactly once. All consumers reference that canonical definition.
-- **Coupling Amplification:** Duplicated logic creates **content coupling** (Myers, 1978) — the strongest and most harmful form of inter-module dependency. A change to the duplicated knowledge requires coordinated modifications across all copies, violating the **Open/Closed Principle** and increasing the system's **Instability metric** ($I = C_e / (C_a + C_e)$, Martin 1995).
-- **Entropy Accumulation:** Each duplication site increases the system's **configuration entropy** — the number of independent locations where a single logical fact can diverge. The probability of at least one divergence after $k$ independent maintenance events across $n$ copies is:
+- **Single Point of Truth (SPOT):** Every discrete piece of domain knowledge (business rules, validation constraints, transformation formulas, and configuration schemas) must be defined exactly once. All consumers reference that canonical definition.
+- **Coupling Amplification:** Duplicated logic creates **content coupling** (Myers, 1978), the strongest and most harmful form of inter-module dependency. A change to the duplicated knowledge requires coordinated modifications across all copies, violating the **Open/Closed Principle** and increasing the system's **Instability metric** ($I = C_e / (C_a + C_e)$, Martin 1995).
+- **Entropy Accumulation:** Each duplication site increases the system's **configuration entropy**, defined as the number of independent locations where a single logical fact can diverge. The probability of at least one divergence after $k$ independent maintenance events across $n$ copies is:
 
 $$P(\text{divergence}) = 1 - \left(\frac{1}{n}\right)^{k-1}$$
 
@@ -134,7 +134,7 @@ This converges to $1.0$ rapidly, making duplication an inevitable source of defe
 
 ### 8.2 Architectural Mandate
 
-1. **Domain Rules:** Business invariants, validation predicates, and calculation formulas must exist in exactly one domain module. Presentation layers, API schemas, and persistence mappers reference the canonical source — never redefine it.
+1. **Domain Rules:** Business invariants, validation predicates, and calculation formulas must exist in exactly one domain module. Presentation layers, API schemas, and persistence mappers reference the canonical source and never redefine it.
 2. **Data Transformation Pipelines:** Mapping logic between layers (DTO $\leftrightarrow$ Entity, Entity $\leftrightarrow$ ViewModel) must be centralized in dedicated mapper functions or adapter classes. Inline ad-hoc transformations duplicated across controllers or resolvers are prohibited.
 3. **Configuration & Constants:** Magic numbers, string literals, regex patterns, and threshold values must reside in typed constant modules or validated environment schemas. Scattering identical literals across files is prohibited.
 4. **Type Definitions & Contracts:** Shared data shapes (API contracts, event schemas, message payloads) must be defined once in a shared contract package. Consumer-side redefinitions or manual interface mirroring are prohibited.
@@ -167,3 +167,4 @@ This converges to $1.0$ rapidly, making duplication an inevitable source of defe
 | Scattered literal constants | Typed constant module or validated env schema |
 | Duplicated test object construction | Builder pattern or shared fixture factory |
 | Cross-layer mapping logic | Dedicated mapper/adapter with single ownership |
+

@@ -1,4 +1,4 @@
-# 🏛️ Clean Architecture & Domain-Driven Design (DDD)
+# Clean Architecture & Domain-Driven Design (DDD)
 
 This document establishes the canonical rules for separation of concerns, layer stratification, and business domain isolation.
 

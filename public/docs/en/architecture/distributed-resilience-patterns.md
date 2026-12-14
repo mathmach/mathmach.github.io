@@ -1,4 +1,4 @@
-# 🛡️ Distributed Systems & Resilience Patterns
+# Distributed Systems & Resilience Patterns
 
 This document specifies the software engineering patterns for ensuring eventual consistency, fault isolation, and resource protection in asynchronous and distributed architectures.
 
@@ -64,7 +64,7 @@ graph TD
   1. **Phase 1 (Hold, fast ACID transaction ~5ms):** Validates available balance or capacity and commits a reservation record with status `HELD`. The database transaction closes immediately.
   2. **Asynchronous Execution:** Background workers perform execution entirely outside of any open database transaction.
   3. **Phase 2a (Settle, fast ACID transaction ~5ms):** Upon successful completion, an atomic transaction transitions the hold status to `SETTLED` and permanently deducts the consumed quota.
-  4. **Phase 2b (Compensating Release):** In the event of task failure or timeout, the status transitions to `RELEASED`, unlocking reserved capacity with zero penalty.
+  4. **Phase 2b (Compensating Release):** In the event of task failure or timeout, the status transitions to `RELEASED`, releasing reserved capacity with zero penalty.
 
 ---
 

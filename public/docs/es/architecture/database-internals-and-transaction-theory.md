@@ -1,4 +1,4 @@
-# 💾 Internals de Bases de Datos, Teoría Relacional & Concurrencia
+# Internals de Bases de Datos, Teoría Relacional & Concurrencia
 
 Este documento formaliza la teoría de bases de datos relacionales, ingeniería formal de esquemas (DDL/DML), trade-offs de motores de almacenamiento físico y la teoría formal de aislamiento de concurrencia que rigen la persistencia de estado en el sistema.
 

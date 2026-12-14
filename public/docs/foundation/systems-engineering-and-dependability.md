@@ -1,4 +1,4 @@
-# ⚙️ Systems Engineering, Dependability & Systemic Lifecycles
+# Systems Engineering, Dependability & Systemic Lifecycles
 
 This document formalizes the systemic engineering methodology, dependability taxonomy, and life cycle processes governing the system, grounded in the international standard **ISO/IEC/IEEE 15288:2015** and the **INCOSE Systems Engineering Handbook**.
 
@@ -70,7 +70,7 @@ As formulated by Barry Boehm (1981):
 Model-Based Systems Engineering (MBSE), standardized by the **INCOSE Systems Engineering Handbook** and **ISO/IEC/IEEE 15288:2023**, replaces ambiguous textual specifications with formal, semantically unified diagrammatic models. Diagrammatic planning operates as the primary instrument for the *System Architecture Definition* and *Design Definition* processes before implementation.
 
 Under **OMG UML 2.5.1 (ISO/IEC 19505:2012)**, modeling is partitioned into complementary structural and behavioral formalisms:
-- **Structural Blueprints:** Class, Package, Component, and Deployment diagrams. Anchored in David Parnas's principle of **Information Hiding (1972)**, structural modeling partitions systems into cohesive modules where implementation secrets are hidden behind unyielding interface boundaries.
+- **Structural Blueprints:** Class, Package, Component, and Deployment diagrams. Anchored in David Parnas's principle of **Information Hiding (1972)**, structural modeling partitions systems into cohesive modules where implementation secrets are hidden behind strict interface boundaries.
 - **Behavioral Dynamics & Formal Contracts:** Sequence, State Machine, and Activity diagrams. Invariants, state transitions, and messaging flows are bound by **Design by Contract (Bertrand Meyer, 1988)** and the **Object Constraint Language (OMG OCL / ISO/IEC 19507)**, specifying mathematical preconditions ($pre$), postconditions ($post$), and state invariants across operations.
 
 #### Kruchten's "4+1" Architectural View Model
@@ -97,16 +97,16 @@ flowchart TD
 2. **Process View (Concurrency & Synchronization):** Addresses non-functional requirements such as concurrency, execution threads, communication mechanisms, and latency budgets. Represented via UML Sequence, Activity, and State Machine diagrams.
 3. **Development View (Software Module Organization):** Defines code structure, package hierarchies, internal layering, and build dependencies. Represented via UML Package and Component diagrams.
 4. **Physical View (Deployment & Topology):** Details mapping of software components to compute nodes, server clusters, network fabrics, and cloud environments. Represented via UML Deployment diagrams.
-5. **+1 Scenarios (Operational Use Cases):** Ground truth operational journeys that validate and tie together the other four views, ensuring the holistic architecture satisfies business missions. Represented via UML Use Case diagrams.
+5. **+1 Scenarios (Operational Use Cases):** Ground truth operational journeys that validate and tie together the other four views, verifying that the integrated architecture satisfies operational requirements. Represented via UML Use Case diagrams.
 
 ---
 
 ## 3. Dependability & Fault-Tolerance Taxonomy
 
-Software systems operate in hostile, fallible environments. Dependability theory, formalised by Avizienis, Laprie, Randell, and Landwehr (2004), provides the fundamental taxonomy for system resilience.
+Software systems operate in fault-prone operational environments. Dependability theory, formalised by Avizienis, Laprie, Randell, and Landwehr (2004), provides the fundamental taxonomy for system resilience.
 
 ### 3.1 The Fundamental Threat Chain
-A failure in a system is not a spontaneous event; it is the culmination of a causal chain:
+System failures follow a causal chain:
 
 $$\text{Fault} \xrightarrow{\text{activation}} \text{Error} \xrightarrow{\text{propagation}} \text{Failure}$$
 

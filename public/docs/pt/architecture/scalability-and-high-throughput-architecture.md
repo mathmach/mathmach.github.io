@@ -1,4 +1,4 @@
-# 📈 Arquitetura de Escalabilidade & Sistemas de Alta Vazão
+# Arquitetura de Escalabilidade & Sistemas de Alta Vazão
 
 Este documento conecta limites teóricos de filas e escalabilidade a topologias de produção: computação stateless, balanceamento de carga, hashing consistente, cache distribuído, particionamento de dados, backpressure e autoscaling orientado a métricas.
 
@@ -13,8 +13,8 @@ Conforme formalizado na base de performance, o escalonamento horizontal obedece 
 
 $$L = \lambda W \qquad \qquad C(N) = \frac{N}{1 + \sigma(N - 1) + \kappa N(N - 1)}$$
 
-- **Contenção ($\sigma$):** Gargalos serializados — bloqueios compartilhados em linha de banco, pools de conexão esgotados, filas de escrita única — achatam o ganho de vazão independentemente da adição de nós ($N$).
-- **Coerência ($\kappa$):** Coordenação síncrona entre nós — tempestades de invalidação de cache distribuído, quóruns síncronos multi-região ou replicação de sessão sticky — provoca **escalabilidade retrógrada**, na qual adicionar o nó $N+1$ reduz a vazão agregada.
+- **Contenção ($\sigma$):** Gargalos serializados (bloqueios compartilhados em linha de banco, pools de conexão esgotados, filas de escrita única) achatam o ganho de vazão independentemente da adição de nós ($N$).
+- **Coerência ($\kappa$):** Coordenação síncrona entre nós (tempestades de invalidação de cache distribuído, quóruns síncronos multi-região ou replicação de sessão sticky) provoca **escalabilidade retrógrada**, na qual adicionar o nó $N+1$ reduz a vazão agregada.
 - Escalar sistemas consiste, portanto, em **eliminar contenção mutável compartilhada** e **minimizar coerência síncrona entre nós**.
 
 ### 1.2 Escala Vertical, Horizontal & o Cubo de Escala AKF
@@ -115,7 +115,7 @@ Picos de tráfego frequentemente excedem a capacidade síncrona de escrita em ba
 
 ### 5.2 Autoscaling Elástico Orientado a Sinais
 - **Além de Médias de CPU:** Uso médio de CPU reage tarde demais a saturação de sockets, espera de I/O ou acúmulo súbito em filas.
-- **HPA / Escalonamento Orientado a Eventos (KEDA):** Acionar autoscaling usando **indicadores preditivos da Lei de Little** — atraso de consumo em fila (consumer lag), concorrência ativa e saturação RED/$\mathcal{P}_{95}$ — combinado a imagens pré-aquecidas e readiness probes para absorver rampas de tráfego suavemente.
+- **HPA / Escalonamento Orientado a Eventos (KEDA):** Acionar autoscaling usando **indicadores preditivos da Lei de Little** (atraso de consumo em fila, concorrência ativa e saturação RED/$\mathcal{P}_{95}$), combinado a imagens pré-aquecidas e readiness probes para absorver rampas de tráfego suavemente.
 - **Dimensionamento (VPA) & Multi-AZ:** Combinar escalonamento horizontal com recomendações VPA e distribuição uniforme entre Zonas de Disponibilidade.
 
 ---
@@ -136,7 +136,7 @@ Picos de tráfego frequentemente excedem a capacidade síncrona de escrita em ba
 
 ---
 
-## 7. Referências Acadêmicas & Seminais
+## 7. Referências Acadêmicas & Primárias
 
 - **Abbott, M. L., & Fisher, M. T. (2015).** *The Art of Scalability: Scalable Web Architecture, Processes, and Organizations for the Modern Enterprise* (2nd ed.). Addison-Wesley. ISBN: `978-0134032801`.
 - **Gunther, N. J. (2008).** *A General Theory of Computational Scalability Based on Rational Functions*. arXiv:0808.1431. DOI: `10.48550/arXiv.0808.1431`.

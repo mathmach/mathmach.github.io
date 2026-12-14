@@ -1,4 +1,4 @@
-# 💾 Internals de Bancos de Dados, Teoria Relacional & Concorrência
+# Internals de Bancos de Dados, Teoria Relacional & Concorrência
 
 Este documento formaliza a teoria de bancos de dados relacionais, engenharia formal de esquemas (DDL/DML), trade-offs de motores de armazenamento físico e teoria formal de isolamento de concorrência que regem a persistência de estado no sistema.
 

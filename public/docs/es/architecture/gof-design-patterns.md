@@ -1,4 +1,4 @@
-# 🧩 Guía de Patrones de Diseño GoF (Gang of Four)
+# Guía de Patrones de Diseño GoF (Gang of Four)
 
 Este documento cataloga los patrones de diseño clásicos (Gamma et al., 1994) aplicados a la arquitectura moderna de software, definiendo casos de uso arquitectónicos obligatorios y prohibiciones estrictas.
 

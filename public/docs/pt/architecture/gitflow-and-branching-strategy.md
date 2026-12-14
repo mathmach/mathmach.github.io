@@ -1,4 +1,4 @@
-# 🌿 Manual de GitFlow & Estratégia Moderna de Ramificação
+# Manual de GitFlow & Estratégia Moderna de Ramificação
 
 ## Topologias de Branch, Defesa em Profundidade na Qualidade & Previsibilidade de Release
 
@@ -36,7 +36,7 @@ Para eliminar a divergência preservando a verificação rigorosa antes do códi
 
 ## 2. Os Cinco Invariantes do GitFlow
 
-Todo engenheiro e agente autônomo operando neste repositório deve seguir estritamente estes cinco invariantes:
+Todos os fluxos de trabalho do repositório impõem cinco invariantes:
 
 ### Invariante 1: Mainline Imutável (Zero Push Direto para Produção)
 A branch `main` representa software de produção verificado e pronto para deploy. Pushes diretos (`git push origin main`) são bloqueados por regras de proteção de branch. Todas as modificações convergem exclusivamente através de Pull Requests revisados e validados.
@@ -108,7 +108,7 @@ A engenharia de qualidade exige defesa em múltiplas camadas. Confiar apenas no 
 - **Gates:**
   1. **Análise Estática & Verificação de Tipos:** Compilação rigorosa sem emissão de arquivos.
   2. **Higiene e Complexidade de Código:** Validação por linter garantindo zero avisos ou violações de complexidade.
-  3. **Scan Abrangente de Segredos:** Binário dedicado do Gitleaks inspeciona **todo o histórico de commits** (`gitleaks git --no-banner --redact`). Commitar um segredo e deletá-lo num commit seguinte continua sendo uma vulnerabilidade crítica barrada por este gate.
+  3. **Varredura Completa de Segredos:** Binário dedicado do Gitleaks inspeciona **todo o histórico de commits** (`gitleaks git --no-banner --redact`). Commitar um segredo e deletá-lo num commit seguinte continua sendo uma vulnerabilidade crítica barrada por este gate.
   4. **Execução de Testes Automatizados:** Executa suítes Unitárias e de Integração com exigência de 100% de aprovação.
   5. **Verificação de Build:** Compila o bundle de produção para verificar resolução de assets e minificação.
 

@@ -1,4 +1,4 @@
-# 🌐 Performance Frontend, Critical Rendering Path & Core Web Vitals
+# Performance Frontend, Critical Rendering Path & Core Web Vitals
 
 Este documento estabelece os invariantes de performance no navegador, otimização do Caminho Crítico de Renderização (CRP), higiene de bundles, orçamentos de Core Web Vitals e Real User Monitoring (RUM) para manter interfaces responsivas sob restrições reais de rede e hardware.
 

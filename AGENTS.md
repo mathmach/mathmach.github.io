@@ -13,10 +13,11 @@ smaller functions — not a comment.
 
 This applies to new code and code you edit. Do not remove pre-existing comments without being asked: the rule applies to what you add.
 
-## Language
+## Language & Documentation Tone
 
 Strictly English for all documentation, tests, commit messages, specifications, and code.
 User communication in chat may occur in Portuguese, but all committed artifacts must be 100% English.
+All technical documentation must follow dry, verifiable IEEE/ACM/RFC prose: zero decorative emojis in headings, zero negative-parallelism clichés ("not merely X, but Y"), zero inflated qualifiers, and zero prose em-dashes.
 
 ## Architecture Rules, SOLID, GoF, and Quality Standards
 
@@ -46,7 +47,7 @@ Every agent and developer working on this codebase must strictly adhere to the a
    - Follow ISO/IEC/IEEE 15288 lifecycle processes, Boehm's V&V ("building the product right" vs "building the right product"), and Avizienis's dependability taxonomy.
 
 5. **Clean Architecture, Distributed Systems, Security, Containers & Scalability (`docs/architecture/`):**
-   - Follow `clean-architecture-and-ddd.md`, `hexagonal-ports-and-adapters.md`, `distributed-resilience-patterns.md`, `distributed-systems-theory.md` (CAP, PACELC, FLP, 8 Fallacies, Vector Clocks, End-to-End Principle), `database-internals-and-transaction-theory.md` (B+ Tree vs. LSM, ARIES, Isolation Anomalies, SSI), `security-network-and-data-protection.md` (Zero Trust, TLS/mTLS, OWASP ASVS, DLP, Envelope Encryption), `containers-docker-and-cicd-infrastructure.md` (hardened OCI containers, IaC, CI/CD, Expand-and-Contract), `scalability-and-high-throughput-architecture.md` (stateless scale-out, consistent hashing, stampede-safe caching, sharding, backpressure), and `frontend-performance-and-web-vitals.md` (CRP, Core Web Vitals, code splitting, RUM).
+   - Follow `clean-architecture-and-ddd.md`, `hexagonal-ports-and-adapters.md`, `distributed-resilience-patterns.md`, `distributed-systems-theory.md` (CAP, PACELC, FLP, 8 Fallacies, Vector Clocks, End-to-End Principle), `database-internals-and-transaction-theory.md` (B+ Tree vs. LSM, ARIES, Isolation Anomalies, SSI), `automated-testing-strategy.md` (Pressman 4-level Testing Spiral: Unit, Integration, Validation, System; ISO 29119; Meszaros Test Doubles), `agentic-engineering-and-adr-governance.md` (deterministic verification oracles, Nygard/MADR/ISO 42010 ADRs, ACM/IEEE/COPE research provenance), `security-network-and-data-protection.md` (Zero Trust, TLS/mTLS, OWASP ASVS, DLP, Envelope Encryption), `containers-docker-and-cicd-infrastructure.md` (hardened OCI containers, IaC, CI/CD, Expand-and-Contract), `scalability-and-high-throughput-architecture.md` (stateless scale-out, consistent hashing, stampede-safe caching, sharding, backpressure), and `frontend-performance-and-web-vitals.md` (CRP, Core Web Vitals, code splitting, RUM).
 
 ---
 
@@ -54,7 +55,7 @@ Every agent and developer working on this codebase must strictly adhere to the a
 
 Every agent must strictly adhere to these 5 operational invariants on every request without exception:
 
-1. **Holistic Architectural Chain Analysis (Context Before Code):**
+1. **Architectural Chain Analysis (Context Before Code):**
    - Map the entire chain before writing code: callers, callees, dependency injection points, registries, consumers, types, and tests.
    - Understand how changes integrate into the overall system architecture before touching files.
 
@@ -62,7 +63,7 @@ Every agent must strictly adhere to these 5 operational invariants on every requ
    - Refactorings, renames, and removals apply to 100% of all occurrences across all modules.
    - Search the entire repository (`ck-find-files`, `ck-find-symbol`, `ck-refs`), build a complete file list, and update all occurrences in a single pass.
 
-3. **Anti-Wave Protocol & Exhaustive Requirement Fulfillment:**
+3. **Complete Single-Turn Delivery:**
    - Extract every explicit and implicit requirement into a checklist and deliver completely in the current turn.
    - Zero placeholders (`// ...`, `TODO`, `// rest of implementation`). Full, production-ready code only.
 

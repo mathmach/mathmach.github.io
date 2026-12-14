@@ -1,6 +1,6 @@
-# 📡 Observabilidad, Telemetría Distribuida & Toma de Decisiones Basada en Evidencia
+# Observabilidad, Telemetría Distribuida & Toma de Decisiones Basada en Evidencia
 
-Este documento formaliza los patrones arquitectónicos, las canalizaciones de telemetría y los marcos de decisión empíricos utilizados para garantizar la confiabilidad del software, la transparencia operativa y la resiliencia continua en sistemas distribuidos de misión crítica.
+Este documento formaliza los patrones arquitectónicos, las canalizaciones de telemetría y los marcos de decisión empíricos utilizados para garantizar la confiabilidad del software, la transparencia operativa y la resiliencia continua en sistemas distribuidos en producción.
 
 ---
 
@@ -108,7 +108,7 @@ flowchart TD
 ---
 
 ### 2.5 Muestreo Dinámico de Telemetría (Head vs. Tail-Based)
-- **Problema:** Un muestreo uniforme del 100% de las trazas en sistemas distribuidos de alto volumen consume un ancho de banda exorbitante y petabytes de almacenamiento innecesario para solicitudes correctas $200\text{ OK}$.
+- **Problema:** Un muestreo uniforme del 100% de las trazas en sistemas distribuidos de alto volumen consume un ancho de banda prohibitivo y petabytes de almacenamiento innecesario para solicitudes correctas $200\text{ OK}$.
 - **Solución:** Los colectores de telemetría emplean **Muestreo Basado en Cola (Tail-Based Sampling)**:
   - Los colectores de ingesta almacenan en búfer los DAGs de spans en la memoria local hasta que se completa la solicitud.
   - Las trazas que contienen errores no controlados ($5\text{xx}$), aperturas de circuit breakers o latencias que superan el percentil $\mathcal{P}_{95}$ se retienen al **100% de tasa de muestreo**.
@@ -119,7 +119,7 @@ flowchart TD
 ## 3. Patrones de Ingeniería de Decisión Basada en Evidencia
 
 ### 3.1 Contratos Cuantitativos de Confiabilidad: SLI, SLO & Error Budgets (Google SRE)
-La confiabilidad no es un estado binario; es una distribución de probabilidad empírica delimitada por umbrales cuantitativos:
+La confiabilidad se modela como una distribución de probabilidad empírica delimitada por umbrales cuantitativos:
 
 1. **Indicador de Nivel de Servicio (SLI):** Proporción calculada formalmente que define el comportamiento aceptable del servicio:
    $$\text{SLI} = \frac{\sum \text{Eventos Exitosos}}{\sum \text{Eventos Válidos}} \times 100\%$$
@@ -147,7 +147,7 @@ La confiabilidad no es un estado binario; es una distribución de probabilidad e
 ---
 
 ### 3.3 Registros de Decisiones Arquitectónicas (ADRs) como Pruebas Empíricas (Nygard, 2011)
-Los cambios arquitectónicos nunca deben realizarse por mera intuición. Cada evolución estructural, adopción de frameworks o refactorización de límites requiere un ADR bajo control de versiones que documente:
+Los cambios estructurales, adopciones de frameworks y refactorizaciones de límites requieren un ADR versionado respaldado por evidencia empírica (consulte [`agentic-engineering-and-adr-governance.md`](./agentic-engineering-and-adr-governance.md) para el ciclo MADR/ISO 42010 y matriz de compromisos de Pugh):
 1. **Estado:** Propuesto, Aceptado, Rechazado, Depreciado, Reemplazado.
 2. **Contexto:** El problema técnico y las mediciones empíricas (gráficos de llama del perfilador, métricas de cola de la Ley de Little, cuellos de botella de red) que exigen el cambio.
 3. **Decisión & Invariantes:** El patrón arquitectónico exacto, límites de módulos e interfaces seleccionadas.
@@ -166,13 +166,13 @@ Los cambios arquitectónicos nunca deben realizarse por mera intuición. Cada ev
 
 ## 4. Invariantes Arquitectónicos & Anti-Patrones
 
-### ✅ Invariantes de Ingeniería Obligatorios
+### Invariantes de Ingeniería Obligatorios
 1. **Cero Límites Inbound Sin Instrumentación:** Cada punto de entrada externo (HTTP, gRPC, WebSocket, consumidor de cola) debe inicializar automáticamente un span de traza W3C.
 2. **Cero Logs en Texto No Estructurado:** Los registros deben emitirse estrictamente como JSON estructurado con `trace_id`, `service.name` y nivel de severidad obligatorios.
 3. **Verificación de SLA Orientada a Percentiles:** Los informes de rendimiento deben citar exclusivamente $\mathcal{P}_{50}$, $\mathcal{P}_{95}$, $\mathcal{P}_{99}$ y $\mathcal{P}_{99.9}$. Los promedios aritméticos están prohibidos.
 4. **Contrato de Alertas Accionables:** Una alerta jamás debe activarse a menos que represente una amenaza inmediata al SLO y contenga una guía operativa (runbook) verificada para su resolución.
 
-### 🚫 Anti-Patrones Prohibidos
+### Anti-Patrones Prohibidos
 - **El Cementerio de Métricas:** Emitir cientos de medidores y contadores ad-hoc que ningún panel visualiza y ninguna alerta comprueba.
 - **Supresión Ciega de Telemetría con Try-Catch:** Capturar excepciones para devolver un objeto nulo predeterminado sin incrementar contadores de error ni registrar el contexto de la traza.
 - **Falacia de los Promedios Estáticos:** Afirmar que "el tiempo promedio de respuesta de la API es de 80ms" mientras el percentil 99 sufre un tiempo de espera de 4 segundos por pausas de recolección de basura.
@@ -180,7 +180,7 @@ Los cambios arquitectónicos nunca deben realizarse por mera intuición. Cada ev
 
 ---
 
-## 5. Referencias Académicas & Seminales
+## 5. Referencias Académicas & Primarias
 
 - **Allspaw, J. (2012).** *Blameless Post-Mortems and a Just Culture*. Etsy Code as Craft.
 - **Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016).** *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media. ISBN: 978-1491929124.

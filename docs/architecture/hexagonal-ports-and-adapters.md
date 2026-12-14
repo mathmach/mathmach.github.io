@@ -1,4 +1,4 @@
-# 🔌 Hexagonal Architecture: Ports, Adapters & Contracts
+# Hexagonal Architecture: Ports, Adapters & Contracts
 
 This document defines the core principles of **Hexagonal Architecture (Ports & Adapters)** and standardized contract boundaries.
 

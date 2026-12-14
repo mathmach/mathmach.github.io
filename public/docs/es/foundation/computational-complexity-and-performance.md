@@ -1,4 +1,4 @@
-# ⚡ Complejidad Computacional & Ingeniería de Rendimiento Algorítmico
+# Complejidad Computacional & Ingeniería de Rendimiento Algorítmico
 
 Este documento establece las bases matemáticas, asintóticas y de empatía con el hardware que rigen la computación en este sistema. Todo algoritmo, estructura de datos y canalización de procesamiento debe justificarse mediante límites formales de complejidad y principios de eficiencia de hardware.
 
@@ -21,7 +21,7 @@ f(n) = ω(g(n))    <=>  lim_{n \to \infty} f(n) / g(n) = \infty                 
 
 | Orden | Nombre Común | Conteo de Operaciones ($n = 10^3$) | Conteo de Operaciones ($n = 10^6$) | Veredicto Arquitectónico |
 | :--- | :--- | :--- | :--- | :--- |
-| $\mathcal{O}(1)$ | Constante | $1$ | $1$ | **Estándar de Oro:** Indexación directa, búsqueda hash, push/pop de pila. |
+| $\mathcal{O}(1)$ | Constante | $1$ | $1$ | **Óptimo:** Indexación directa, búsqueda hash, push/pop de pila. |
 | $\mathcal{O}(\log n)$ | Logarítmica | $\approx 10$ | $\approx 20$ | **Ideal de Escalabilidad:** B-Trees, búsqueda binaria, skip lists, montículos. |
 | $\mathcal{O}(n)$ | Lineal | $1.000$ | $1.000.000$ | **Línea Base Aceptable:** Transmisión en un solo paso, recorrido por lotes. |
 | $\mathcal{O}(n \log n)$ | Cuasilineal / Linealítmica | $\approx 10.000$ | $\approx 20.000.000$ | **Ordenación por Comparación Óptima:** Merge sort, timsort, quicksort (promedio). |
@@ -32,7 +32,7 @@ f(n) = ω(g(n))    <=>  lim_{n \to \infty} f(n) / g(n) = \infty                 
 
 ## 2. El Paradigma Logarítmico: $\mathcal{O}(\log n)$ en Sistemas Modernos
 
-La curva de crecimiento logarítmico es la piedra angular de la arquitectura computacional escalable. Un algoritmo de orden $\mathcal{O}(\log_2 n)$ duplica sus operaciones necesarias únicamente cuando el tamaño del problema se eleva al cuadrado ($n \to n^2$).
+La curva de crecimiento logarítmico sustenta estructuras escalables de indexación y búsqueda. Un algoritmo de orden $\mathcal{O}(\log_2 n)$ duplica sus operaciones necesarias únicamente cuando el tamaño del problema se eleva al cuadrado ($n \to n^2$).
 
 $$\log_2(10^3) \approx 10 \quad \vert \quad \log_2(10^6) \approx 20 \quad \vert \quad \log_2(10^9) \approx 30 \quad \vert \quad \log_2(10^{12}) \approx 40$$
 
@@ -71,7 +71,7 @@ La aceleración teórica (*speedup*) $S$ de un programa en $s$ procesadores est�
 
 $$S(s) = \frac{1}{(1 - p) + \frac{p}{s}}$$
 
-- **El Cuello de Botella Serial:** Si el $5\%$ de una aplicación es inherentemente secuencial ($p = 0.95$), la aceleración teórica máxima con **procesadores infinitos** ($s \to \infty$) está acotada por:
+- **El Cuello de Botella Serial:** Si el $5\%$ de una aplicación es estrictamente secuencial ($p = 0.95$), la aceleración teórica máxima con **procesadores infinitos** ($s \to \infty$) está acotada por:
   $$S_{\max} = \frac{1}{1 - 0.95} = 20\times$$
   Añadir más núcleos de CPU o nodos de clúster produce rendimientos decrecientes rápidamente.
 

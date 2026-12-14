@@ -1,4 +1,4 @@
-# 📈 Arquitectura de Escalabilidad & Sistemas de Alto Rendimiento
+# Arquitectura de Escalabilidad & Sistemas de Alto Rendimiento
 
 Este documento conecta los límites teóricos de colas y escalabilidad con topologías de producción: cómputo stateless, balanceo de carga, hashing consistente, caché distribuida, particionamiento de datos, backpressure y autoescalado guiado por métricas.
 
@@ -13,8 +13,8 @@ Según nuestra base de rendimiento, el escalado horizontal obedece a la **Ley de
 
 $$L = \lambda W \qquad \qquad C(N) = \frac{N}{1 + \sigma(N - 1) + \kappa N(N - 1)}$$
 
-- **Contención ($\sigma$):** Cuellos de botella serializados — bloqueos compartidos de fila en base de datos, pools de conexión saturados, colas de escritor único — aplanan el rendimiento sin importar cuántos nodos ($N$) se añadan.
-- **Coherencia ($\kappa$):** Coordinación síncrona entre nodos — tormentas de invalidación de caché distribuida, quórums síncronos multirregión o replicación de sesión sticky — provoca **escalado retrógrado**, donde añadir el nodo $N+1$ reduce el rendimiento agregado.
+- **Contención ($\sigma$):** Cuellos de botella serializados (bloqueos compartidos de fila en base de datos, pools de conexión saturados, colas de escritor único) aplanan el rendimiento sin importar cuántos nodos ($N$) se añadan.
+- **Coherencia ($\kappa$):** Coordinación síncrona entre nodos (tormentas de invalidación de caché distribuida, quórums síncronos multirregión o replicación de sesión sticky) provoca **escalado retrógrado**, donde añadir el nodo $N+1$ reduce el rendimiento agregado.
 - Escalar sistemas consiste, por tanto, en **eliminar la contención mutable compartida** y **minimizar la coherencia síncrona entre nodos**.
 
 ### 1.2 Escalado Vertical, Horizontal & el Cubo de Escala AKF
@@ -57,7 +57,7 @@ Siguiendo a **Abbott & Fisher (2015, *The Art of Scalability*)**, los sistemas e
 - **Algoritmos de Enrutamiento:** Round-Robin simple se degrada ante costes heterogéneos por petición. Las flotas en producción utilizan **Least Connections** o **Power of Two Choices (P2C)** (Mitzenmacher, 2001): muestrear dos backends aleatorios y elegir el menos cargado reduce la longitud máxima de cola exponencialmente de $\Theta(\frac{\log n}{\log \log n})$ a $\Theta(\log \log n)$ sin coordinación global.
 
 ### 2.2 Hashing Consistente para Particiones con Estado (Karger et al., 1997)
-El enrutamiento ingenuo por módulo (`hash(key) % N`) reasigna casi el $100\%$ de las claves cuando un nodo entra o cae, provocando tormentas catastróficas de cache miss o reequilibrio. El **Hashing Consistente** distribuye nodos y claves sobre un anillo hash ($[0, 2^{32}-1]$ o $2^{64}-1$) con **Nodos Virtuales (vnodes)** para equilibrar capacidades heterogéneas:
+El enrutamiento ingenuo por módulo (`hash(key) % N`) reasigna casi el $100\%$ de las claves cuando un nodo entra o cae, provocando tormentas masivas de cache miss o reequilibrio. El **Hashing Consistente** distribuye nodos y claves sobre un anillo hash ($[0, 2^{32}-1]$ o $2^{64}-1$) con **Nodos Virtuales (vnodes)** para equilibrar capacidades heterogéneas:
 - Añadir o retirar 1 nodo entre $N$ reubica únicamente $\mathcal{O}(K / N)$ del total de claves $K$, preservando la tasa de aciertos durante escalado elástico y reinicios progresivos.
 
 ---
@@ -115,7 +115,7 @@ Los picos de tráfico superan a menudo la capacidad síncrona de escritura en ba
 
 ### 5.2 Autoescalado Elástico Guiado por Señales
 - **Más Allá de Promedios de CPU:** El uso promedio de CPU reacciona demasiado tarde ante saturación de sockets, espera de I/O o acumulación súbita en colas.
-- **HPA / Escalado Guiado por Eventos (KEDA):** Activar autoescalado mediante **indicadores adelantados de la Ley de Little** — retraso de consumo en cola (consumer lag), concurrencia activa y saturación RED/$\mathcal{P}_{95}$ — combinado con imágenes precalentadas y readiness probes para absorber rampas de tráfico suavemente.
+- **HPA / Escalado Guiado por Eventos (KEDA):** Activar autoescalado mediante **indicadores adelantados de la Ley de Little** (retraso de consumo en cola, concurrencia activa y saturación RED/$\mathcal{P}_{95}$), combinado con imágenes precalentadas y readiness probes para absorber rampas de tráfico suavemente.
 - **Dimensionamiento (VPA) & Multi-AZ:** Combinar escalado horizontal con recomendaciones VPA y distribución uniforme entre Zonas de Disponibilidad.
 
 ---
@@ -136,7 +136,7 @@ Los picos de tráfico superan a menudo la capacidad síncrona de escritura en ba
 
 ---
 
-## 7. Referencias Académicas & Seminales
+## 7. Referencias Académicas & Primarias
 
 - **Abbott, M. L., & Fisher, M. T. (2015).** *The Art of Scalability: Scalable Web Architecture, Processes, and Organizations for the Modern Enterprise* (2nd ed.). Addison-Wesley. ISBN: `978-0134032801`.
 - **Gunther, N. J. (2008).** *A General Theory of Computational Scalability Based on Rational Functions*. arXiv:0808.1431. DOI: `10.48550/arXiv.0808.1431`.

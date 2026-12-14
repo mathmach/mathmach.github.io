@@ -1,4 +1,4 @@
-# 🏛️ General Systems Theory & Software Engineering Pillars
+# General Systems Theory & Software Engineering Pillars
 
 This document formalises the systemic foundations and core engineering pillars underpinning the software design.
 
@@ -8,7 +8,7 @@ This document formalises the systemic foundations and core engineering pillars u
 
 - **Theoretical Grounding:** Ludwig von Bertalanffy (1968) *General System Theory*; Norbert Wiener (1948) *Cybernetics*; Peter Checkland (1981) *Soft Systems Methodology (SSM)*.
 - **Socio-Technical Formulation:** The software is modeled as an **open socio-technical system**. Human operators fulfill strategic, evaluative, and decision-making roles, while autonomous and deterministic computational subsystems execute operational, analytical, and transformation tasks.
-- **Entropy & Negentropy (Negative Entropy):** Stochastic, generative, or distributed processes inherently introduce systemic entropy (contextual drift, state desynchronization, malformed payloads). The computational system injects **negentropy** through:
+- **Entropy & Negentropy (Negative Entropy):** Stochastic, generative, or distributed processes introduce systemic entropy (contextual drift, state desynchronization, malformed payloads). The computational system injects **negentropy** through:
   1. Strict boundary validation contracts (immutable schemas at all perimeters).
   2. Cryptographic audit ledgers to guarantee state traceability.
   3. Automated quality gates that prevent corrupted or non-compliant artifacts from progressing downstream.
@@ -27,7 +27,7 @@ graph TD
     HCI --- GOV["6. Governance, Security & Ethics<br/>Privacy, Provenance & Auditability"]
 ```
 
-1. **General Systems Theory (GST):** Holistic modeling of system boundaries, inputs, outputs, subcomponents, and cybernetic feedback.
+1. **General Systems Theory (GST):** System-level modeling of boundaries, inputs, outputs, subcomponents, and cybernetic feedback.
 2. **Requirements Engineering (ISO/IEC/IEEE 29148:2018):**
    - Rigorous delineation between the **Indivisible Core** and optional downstream modular extensions.
    - Atomic, verifiable requirements formulated in testable behavioral terms (`WHEN... THEN... AND`).

@@ -1,4 +1,4 @@
-# 📈 Scalability & High-Throughput Systems Architecture
+# Scalability & High-Throughput Systems Architecture
 
 This document bridges theoretical queuing and scalability bounds with production system topologies: stateless compute scaling, load balancing, consistent hashing, distributed caching, data partitioning, backpressure, and metric-driven autoscaling.
 
@@ -13,8 +13,8 @@ As formalized in our performance foundation, horizontal scaling is constrained b
 
 $$L = \lambda W \qquad \qquad C(N) = \frac{N}{1 + \sigma(N - 1) + \kappa N(N - 1)}$$
 
-- **Contention ($\sigma$):** Serialized bottlenecks—shared database row locks, exhausted connection pools, single-writer queues—flatten horizontal throughput gains regardless of added compute nodes ($N$).
-- **Coherency ($\kappa$):** Cross-node coordination—distributed cache invalidation storms, synchronous multi-region quorum locks, or sticky session replication—causes **retrograde scaling**, where adding node $N+1$ actively reduces aggregate throughput.
+- **Contention ($\sigma$):** Serialized bottlenecks (shared database row locks, exhausted connection pools, single-writer queues) flatten horizontal throughput gains regardless of added compute nodes ($N$).
+- **Coherency ($\kappa$):** Cross-node coordination (distributed cache invalidation storms, synchronous multi-region quorum locks, or sticky session replication) causes **retrograde scaling**, where adding node $N+1$ actively reduces aggregate throughput.
 - Architectural scalability therefore centers on **eliminating shared mutable contention** and **minimizing synchronous cross-node coherency**.
 
 ### 1.2 Vertical Scaling, Horizontal Scaling & the AKF Scale Cube
@@ -57,7 +57,7 @@ Following **Abbott & Fisher (2015, *The Art of Scalability*)**, systems scale al
 - **Selection Policies:** Simple Round-Robin degrades under heterogeneous request costs. Production fleets use **Least Connections** or **Power of Two Choices (P2C)** (Mitzenmacher, 2001): sampling two random backends and picking the less loaded one reduces maximum queue length exponentially from $\Theta(\frac{\log n}{\log \log n})$ to $\Theta(\log \log n)$ without global coordination overhead.
 
 ### 2.2 Consistent Hashing for Stateful Partitions (Karger et al., 1997)
-Naive modulo routing (`hash(key) % N`) remaps nearly $100\%$ of keys whenever a node joins or crashes, causing catastrophic cache misses or shard rebalancing storms. **Consistent Hashing** places both nodes and keys onto a cryptographic hash ring ($[0, 2^{32}-1]$ or $2^{64}-1$) with **Virtual Nodes (vnodes)** to balance uneven hardware weights:
+Naive modulo routing (`hash(key) % N`) remaps nearly $100\%$ of keys whenever a node joins or crashes, causing widespread cache misses or shard rebalancing storms. **Consistent Hashing** places both nodes and keys onto a cryptographic hash ring ($[0, 2^{32}-1]$ or $2^{64}-1$) with **Virtual Nodes (vnodes)** to balance uneven hardware weights:
 - Adding or removing 1 node among $N$ nodes relocates only $\mathcal{O}(K / N)$ of total keys $K$, preserving cache hit ratios during elastic scaling and rolling restarts.
 
 ---
@@ -111,11 +111,11 @@ When vertical scaling and read replicas saturate on write IOPS or storage footpr
 ### 5.1 Queue-Based Load Leveling & Backpressure
 Traffic bursts frequently exceed synchronous database write capacity by $10\times$ to $100\times$.
 - **Load Leveling:** Decouple ingress acceptance from heavy processing by durably persisting commands onto partitioned event streams (Kafka, SQS, RabbitMQ) with **Transactional Outbox** guarantees and bounded worker concurrency.
-- **Backpressure & Adaptive Load Shedding:** Unbounded queues convert temporary spikes into catastrophic OOM crashes and infinite latency queues ($W = L / \lambda$). Enforce **strict queue capacity limits**, reject excess traffic early at the edge with `HTTP 429 Too Many Requests` + `Retry-After` (with exponential backoff + full jitter on clients), and shed low-priority non-critical workloads first so core transactions remain healthy.
+- **Backpressure & Adaptive Load Shedding:** Unbounded queues convert temporary spikes into OOM crashes and infinite latency queues ($W = L / \lambda$). Enforce **strict queue capacity limits**, reject excess traffic early at the edge with `HTTP 429 Too Many Requests` + `Retry-After` (with exponential backoff + full jitter on clients), and shed low-priority non-critical workloads first so core transactions remain healthy.
 
 ### 5.2 Signal-Driven Elastic Autoscaling
 - **Beyond CPU Averages:** Average CPU utilization reacts slowly to socket saturation, I/O wait, or bursty message backlogs.
-- **HPA / Event-Driven Scaling (KEDA):** Trigger horizontal pod autoscaling using **Little's Law leading indicators**—queue consumer lag, active concurrency, and $\mathcal{P}_{95}$ latency/RED saturation—paired with pre-warmed container images and startup readiness probes to absorb traffic ramps smoothly.
+- **HPA / Event-Driven Scaling (KEDA):** Trigger horizontal pod autoscaling using **Little's Law leading indicators** (queue consumer lag, active concurrency, and $\mathcal{P}_{95}$ latency/RED saturation), paired with pre-warmed container images and startup readiness probes to absorb traffic ramps smoothly.
 - **Right-Sizing (VPA) & Multi-AZ Resilience:** Pair horizontal scaling with Vertical Pod Autoscaler recommendations for memory/CPU efficiency while distributing replicas evenly across Availability Zones.
 
 ---
@@ -136,7 +136,7 @@ Traffic bursts frequently exceed synchronous database write capacity by $10\time
 
 ---
 
-## 7. Academic & Seminal References
+## 7. Academic & Primary References
 
 - **Abbott, M. L., & Fisher, M. T. (2015).** *The Art of Scalability: Scalable Web Architecture, Processes, and Organizations for the Modern Enterprise* (2nd ed.). Addison-Wesley. ISBN: `978-0134032801`.
 - **Gunther, N. J. (2008).** *A General Theory of Computational Scalability Based on Rational Functions*. arXiv:0808.1431. DOI: `10.48550/arXiv.0808.1431`.

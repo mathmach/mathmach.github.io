@@ -1,4 +1,4 @@
-# 🐳 Containers, Infraestrutura Docker & Entrega Automatizada CI/CD
+# Containers, Infraestrutura Docker & Entrega Automatizada CI/CD
 
 Este documento estabelece os padrões de engenharia de containerização, primitivas de isolamento no kernel Linux, regras de imutabilidade em Infraestrutura como Código (IaC) e pipelines automatizados de CI/CD para entregas determinísticas com zero downtime.
 
@@ -92,7 +92,7 @@ Seguindo **Kief Morris (2020)**, provisionamento manual em console ("ClickOps") 
 
 ## 4. Pipelines CI/CD Automatizados & Estratégias Zero-Downtime
 
-Seguindo **Humble & Farley (2010)** e **Forsgren, Humble & Kim (2018 — *Accelerate*)**, pipelines impõem o princípio **build-once, promote-everywhere**: o artefato compilado é assinado e promovido entre ambientes sem recompilação.
+Seguindo **Humble & Farley (2010)** e **Forsgren, Humble & Kim (2018, *Accelerate*)**, pipelines impõem o princípio **build-once, promote-everywhere**: o artefato compilado é assinado e promovido entre ambientes sem recompilação.
 
 ```
 [Git Push/PR] -> [Quality Gates: Lint, Typecheck, Testes, Gitleaks]
@@ -152,7 +152,7 @@ A saúde da esteira é mensurada pelas quatro **Métricas DORA** (*Accelerate*, 
 
 ---
 
-## 6. Referências Acadêmicas & Seminais
+## 6. Referências Acadêmicas & Primárias
 
 - **Burns, B., Grant, B., Oppenheimer, D., Brewer, E., & Wilkes, J. (2016).** *Borg, Omega, and Kubernetes*. ACM Queue / Communications of the ACM, 59(5), 50–57. DOI: `10.1145/2898442`.
 - **Forsgren, N., Humble, J., & Kim, G. (2018).** *Accelerate: The Science of Lean Software and DevOps*. IT Revolution Press. ISBN: `978-1942788331`.

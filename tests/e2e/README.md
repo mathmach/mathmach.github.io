@@ -2,7 +2,7 @@
 
 ## Overview
 
-End-to-End (E2E) tests occupy Tier 3 of the verification trophy. Unlike Unit tests (Tier 1: pure deterministic calculations) and Integration tests (Tier 2: layer boundary and schema integrity contracts), E2E tests validate systemic behaviors through a production-identical browser runtime.
+End-to-End (E2E) tests occupy Tier 3a/3b of the verification trophy, bridging Level 3 Validation Testing (black-box ISO/IEC/IEEE 29148 requirements and critical user journeys) and Level 4 System Testing (operational browser, WebGL, and Core Web Vitals invariants). Unlike Level 1 Unit tests (Tier 1: pure deterministic calculations) and Level 2 Integration tests (Tier 2: layer boundary and schema integrity contracts), E2E tests validate requirements and systemic behavior through a production-identical browser runtime.
 
 ## Core Invariants
 

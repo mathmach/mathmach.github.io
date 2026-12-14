@@ -1,4 +1,4 @@
-# 🏛️ Clean Architecture & Domain-Driven Design (DDD)
+# Clean Architecture & Domain-Driven Design (DDD)
 
 Este documento estabelece as regras canônicas para separação de responsabilidades, estratificação em camadas e isolamento do domínio de negócios.
 

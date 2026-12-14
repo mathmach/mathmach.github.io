@@ -96,8 +96,8 @@ export const translations = {
           {
             step: '05',
             title: 'Verification & Quality Gates',
-            desc: 'Boehm V&V formalism, zero fallback debt, cognitive complexity ceiling (≤ 15), Gitleaks secret scanning, OWASP checks, and coverage ratchets.',
-            standard: 'Boehm V&V • Gitleaks • OWASP',
+            desc: 'Boehm V&V & Pressman 4-level testing spiral (Unit/Integration/Validation/System), ISO 29119, zero fallback debt, cognitive ceiling (≤ 15), Gitleaks, OWASP checks, and coverage ratchets.',
+            standard: 'Boehm V&V • Pressman • OWASP',
           },
           {
             step: '06',
@@ -134,9 +134,9 @@ export const translations = {
         },
         {
           tag: 'AI Engineering',
-          title: 'Pragmatic GenAI & Syntax Tree (AST)',
-          desc: 'Generative AI integration with live Abstract Syntax Tree (AST) symbol inspection, strongly-typed schema validation, and strict verification guardrails.',
-          ref: 'Avizienis Dependability Taxonomy (2004)',
+          title: 'Deterministic Oracles, ADRs & AST Grounding',
+          desc: 'Generative AI coding bounded by AST symbol inspection, static type schemas, Pressman test suites, immutable MADR/ISO 42010 ADRs, and ACM/IEEE/COPE provenance rules.',
+          ref: 'Pearce et al. (2022) • Nygard ADR (2011) • Avizienis (2004)',
         },
         {
           tag: 'Observability & Telemetry',
@@ -310,6 +310,7 @@ export const translations = {
           'Docker Containers, Hardened OCI Images, IaC & Zero-Downtime CI/CD',
           'Scalability Architecture (Consistent Hashing, Caching, Sharding & Backpressure)',
           'Frontend Performance & Core Web Vitals (CRP, LCP/INP/CLS, Code Splitting & RUM)',
+          'AI-Assisted Engineering, ADR Governance (MADR / ISO 42010) & Research Provenance',
         ],
       },
     },
@@ -390,8 +391,8 @@ export const translations = {
           {
             step: '05',
             title: 'Verificação & Qualidade',
-            desc: 'Formalismo V&V de Boehm, zero fallbacks ocultos, teto cognitivo (≤ 15), varredura Gitleaks, controles OWASP e catracas de cobertura.',
-            standard: 'Boehm V&V • Gitleaks • OWASP',
+            desc: 'Formalismo V&V de Boehm & espiral em 4 níveis de Pressman (Unidade/Integração/Validação/Sistema), ISO 29119, zero fallbacks ocultos, teto cognitivo (≤ 15), Gitleaks, OWASP e catracas de cobertura.',
+            standard: 'Boehm V&V • Pressman • OWASP',
           },
           {
             step: '06',
@@ -428,9 +429,9 @@ export const translations = {
         },
         {
           tag: 'Engenharia de IA',
-          title: 'GenAI Confiável & Árvore de Sintaxe (AST)',
-          desc: 'Integração de IA Generativa com inspeção direta de símbolos na Árvore de Sintaxe Abstrata (AST), validação estrita de esquemas tipados e barreiras de verificação.',
-          ref: 'Avizienis Dependability Taxonomy (2004)',
+          title: 'Oráculos Determinísticos, ADRs & Aterramento AST',
+          desc: 'Desenvolvimento assistido por IA restrito por inspeção AST de símbolos, tipagem estática, suítes Pressman, ADRs MADR/ISO 42010 imutáveis e proveniência ACM/IEEE/COPE.',
+          ref: 'Pearce et al. (2022) • Nygard ADR (2011) • Avizienis (2004)',
         },
         {
           tag: 'Observabilidade & Decisão',
@@ -604,6 +605,7 @@ export const translations = {
           'Containers Docker, Imagens OCI Blindadas, IaC & CI/CD Zero-Downtime',
           'Arquitetura de Escalabilidade (Hashing Consistente, Cache, Sharding & Backpressure)',
           'Performance Frontend & Core Web Vitals (CRP, LCP/INP/CLS, Code Splitting & RUM)',
+          'Engenharia Assistida por IA, Governança por ADRs (MADR / ISO 42010) & Proveniência Científica',
         ],
       },
     },
@@ -684,8 +686,8 @@ export const translations = {
           {
             step: '05',
             title: 'Verificación & Calidad',
-            desc: 'Formalismo V&V de Boehm, cero fallbacks ocultos, techo cognitivo (≤ 15), escaneo Gitleaks, controles OWASP y trinquetes de cobertura.',
-            standard: 'Boehm V&V • Gitleaks • OWASP',
+            desc: 'Formalismo V&V de Boehm & espiral de 4 niveles de Pressman (Unidad/Integración/Validación/Sistema), ISO 29119, cero fallbacks ocultos, techo cognitivo (≤ 15), Gitleaks, OWASP y trinquetes de cobertura.',
+            standard: 'Boehm V&V • Pressman • OWASP',
           },
           {
             step: '06',
@@ -722,9 +724,9 @@ export const translations = {
         },
         {
           tag: 'Ingeniería de IA',
-          title: 'GenAI Confiable & Árbol de Sintaxis (AST)',
-          desc: 'Integración de IA Generativa con inspección directa de símbolos en el Árbol de Sintaxis Abstracta (AST), validación estricta de esquemas tipados y barreras de verificación.',
-          ref: 'Avizienis Dependability Taxonomy (2004)',
+          title: 'Oráculos Deterministas, ADRs & Anclaje AST',
+          desc: 'Desarrollo asistido por IA acotado por inspección AST de símbolos, esquemas tipados estáticos, suites Pressman, ADRs MADR/ISO 42010 inmutables y procedencia ACM/IEEE/COPE.',
+          ref: 'Pearce et al. (2022) • Nygard ADR (2011) • Avizienis (2004)',
         },
         {
           tag: 'Observabilidad & Decisión',
@@ -893,6 +895,7 @@ export const translations = {
           'Contenedores Docker, Imágenes OCI Blindadas, IaC & CI/CD Zero-Downtime',
           'Arquitectura de Escalabilidad (Hashing Consistente, Caché, Sharding & Backpressure)',
           'Rendimiento Frontend & Core Web Vitals (CRP, LCP/INP/CLS, Code Splitting & RUM)',
+          'Ingeniería Asistida por IA, Gobernanza por ADRs (MADR / ISO 42010) & Procedencia Científica',
         ],
       },
     },

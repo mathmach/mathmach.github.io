@@ -1,4 +1,4 @@
-# 🏛️ SOLID Design Principles Handbook
+# SOLID Design Principles Handbook
 
 This document establishes the canonical application of the five **SOLID** principles (Martin, 2000; Liskov, 1987; Meyer, 1988) across the software architecture. Every component, module, aggregate, and service must strictly comply with these mandates.
 

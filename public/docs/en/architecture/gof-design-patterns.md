@@ -1,4 +1,4 @@
-# 🧩 GoF Design Patterns Handbook (Gang of Four)
+# GoF Design Patterns Handbook (Gang of Four)
 
 This document catalogs the classic design patterns (Gamma et al., 1994) applied to modern software architecture, defining mandatory architectural use cases and strict prohibitions.
 

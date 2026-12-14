@@ -1,4 +1,4 @@
-# 💾 Database Internals, Relational Theory & Concurrency
+# Database Internals, Relational Theory & Concurrency
 
 This document formalizes relational database theory, formal schema engineering (DDL/DML), physical storage engine trade-offs, and formal concurrency isolation theory governing state persistence across the system.
 

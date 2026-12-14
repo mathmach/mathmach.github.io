@@ -1,4 +1,4 @@
-# 🌐 Theoretical Foundations of Distributed Systems
+# Theoretical Foundations of Distributed Systems
 
 This document establishes the scientific principles, impossibility theorems, and formal consistency models governing distributed computation, network communication, and multi-node coordination.
 

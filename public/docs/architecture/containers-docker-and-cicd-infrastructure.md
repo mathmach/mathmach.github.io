@@ -1,4 +1,4 @@
-# 🐳 Containers, Docker Infrastructure & Automated CI/CD Delivery
+# Containers, Docker Infrastructure & Automated CI/CD Delivery
 
 This document establishes the containerization engineering standards, Linux isolation primitives, Infrastructure as Code (IaC) immutability rules, and automated CI/CD release pipelines required for deterministic, zero-downtime production delivery.
 
@@ -92,7 +92,7 @@ Following **Kief Morris (2020)**, manual console provisioning ("ClickOps") and m
 
 ## 4. Automated CI/CD Pipelines & Zero-Downtime Deployment Strategies
 
-Following **Humble & Farley (2010)** and **Forsgren, Humble & Kim (2018 — *Accelerate*)**, deployment pipelines enforce **build-once, promote-everywhere** immutability. Artifacts compiled in CI are signed and promoted through environments without recompilation.
+Following **Humble & Farley (2010)** and **Forsgren, Humble & Kim (2018, *Accelerate*)**, deployment pipelines enforce **build-once, promote-everywhere** immutability. Artifacts compiled in CI are signed and promoted through environments without recompilation.
 
 ```
 [Git Push/PR] -> [Quality Gates: Lint, Typecheck, Tests, Gitleaks]
@@ -120,7 +120,7 @@ Following **Humble & Farley (2010)** and **Forsgren, Humble & Kim (2018 — *Acc
 | Strategy | Traffic Shifting Mechanism | Rollback Speed | Infrastructure Cost | Primary Use Case |
 | :--- | :--- | :--- | :--- | :--- |
 | **Rolling Update** | Gradual pod/instance replacement respecting `maxUnavailable=0` | Moderate (re-roll previous digest) | $1\times$ baseline (+ surge) | Stateless APIs with backward-compatible contracts. |
-| **Blue-Green** | Dual identical fleets; atomic LB/DNS router flip | Instantaneous (router switch back) | $2\times$ peak during switchover | High-stakes releases requiring instant cutover/revert. |
+| **Blue-Green** | Dual identical fleets; atomic LB/DNS router flip | Instantaneous (router switch back) | $2\times$ peak during switchover | Low-tolerance releases requiring instant cutover/revert. |
 | **Canary Release** | Progressive traffic split ($1\% \to 5\% \to 25\% \to 100\%$) gated by SLO metrics | Instantaneous (drain canary weight to $0\%$) | $1.05\times$ during evaluation | Catching tail-latency regressions via statistical divergence. |
 | **Feature Flags** | Decouples code *deployment* from feature *release* via runtime evaluation | Sub-second (dynamic flag toggle) | Negligible | Progressive rollouts, dark launches, instant kill-switches. |
 
@@ -152,7 +152,7 @@ Pipeline health is measured quantitatively using the four **DORA Metrics** (*Acc
 
 ---
 
-## 6. Academic & Seminal References
+## 6. Academic & Primary References
 
 - **Burns, B., Grant, B., Oppenheimer, D., Brewer, E., & Wilkes, J. (2016).** *Borg, Omega, and Kubernetes*. ACM Queue / Communications of the ACM, 59(5), 50–57. DOI: `10.1145/2898442`.
 - **Forsgren, N., Humble, J., & Kim, G. (2018).** *Accelerate: The Science of Lean Software and DevOps*. IT Revolution Press. ISBN: `978-1942788331`.

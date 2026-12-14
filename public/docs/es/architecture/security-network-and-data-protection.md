@@ -1,4 +1,4 @@
-# 🛡️ Seguridad de Red, Blindaje de Aplicación & Prevención de Fuga de Datos (DLP)
+# Seguridad de Red, Blindaje de Aplicación & Prevención de Fuga de Datos (DLP)
 
 Este documento codifica los controles arquitectónicos de seguridad, fronteras criptográficas, invariantes de defensa en profundidad de red y mecanismos de Prevención de Fuga de Datos (DLP) que rigen los sistemas en producción.
 
@@ -134,7 +134,7 @@ Antes de publicar nuevas fronteras de red o flujos de persistencia, los componen
 ### Invariantes Obligatorios
 1. **Cero Confianza Implícita en la Red:** Toda arista interna y externa exige cifrado (`TLS 1.3` / `mTLS`) y verificación criptográfica explícita de identidad.
 2. **Cero Secretos o PII en Claro en Artefactos y Logs:** Las credenciales nunca residen en el control de versiones ni en capas de imagen; los pipelines de telemetría enmascaran campos restringidos antes de emitirlos.
-3. **Autorización Fail-Closed:** Credenciales ausentes, malformadas o expiradas finalizan el flujo con `401`/`403` explícito — nunca recurren a perfiles anónimos ni predeterminados.
+3. **Autorización Fail-Closed:** Credenciales ausentes, malformadas o expiradas finalizan el flujo con `401`/`403` explícito; nunca recurren a perfiles anónimos ni predeterminados.
 4. **Mediación por Tenant y Propiedad:** Toda lectura o escritura de estado perteneciente a un tenant vincula estructuralmente el identificador autenticado.
 
 ### Anti-Patrones Prohibidos
@@ -145,7 +145,7 @@ Antes de publicar nuevas fronteras de red o flujos de persistencia, los componen
 
 ---
 
-## 7. Referencias Académicas & Seminales
+## 7. Referencias Académicas & Primarias
 
 - **NIST SP 800-207 (Rose, S., Borchert, O., Mitchell, S., & Connelly, S., 2020).** *Zero Trust Architecture*. National Institute of Standards and Technology. DOI: `10.6028/NIST.SP.800-207`.
 - **NIST SP 800-57 Part 1 Rev. 5 (Barker, E., 2020).** *Recommendation for Key Management: General*. National Institute of Standards and Technology. DOI: `10.6028/NIST.SP.800-57pt1r5`.

@@ -1,4 +1,4 @@
-# 🧩 Guia de Padrões de Design GoF (Gang of Four)
+# Guia de Padrões de Design GoF (Gang of Four)
 
 Este documento cataloga os padrões clássicos de design (Gamma et al., 1994) aplicados à arquitetura moderna de software, definindo casos de uso arquiteturais mandatórios e proibições estritas.
 

@@ -73,9 +73,12 @@ test('every registered document file exists in repository and public distributio
   }
 });
 
-test('new infrastructure, security, and scalability docs exist across locales without raw mermaid fences', () => {
+test('recent and upgraded docs exist across locales without raw mermaid fences', () => {
   const languages: Lang[] = ['en', 'pt', 'es'];
   const requiredIds = [
+    'automated-testing',
+    'agentic-engineering-adr',
+    'academic-dsr',
     'security-network-data',
     'containers-cicd-infra',
     'scalability-architecture',
@@ -90,6 +93,34 @@ test('new infrastructure, security, and scalability docs exist across locales wi
       const localizedPath = path.resolve(projectRoot, 'public/docs', lang, entry.file);
       const content = fs.readFileSync(localizedPath, 'utf8');
       assert.ok(!/```mermaid/i.test(content), `Unsupported mermaid fence found in ${localizedPath}`);
+    }
+  }
+});
+
+test('all documentation files avoid decorative heading emojis and AI-slop clichés', () => {
+  const languages: Lang[] = ['en', 'pt', 'es'];
+  const headingEmojiRegex = /^#{1,6}\s+.*[\p{Extended_Pictographic}\u2600-\u27BF]/u;
+  const aiSlopRegex =
+    /not merely|not just|is not a binary state|is not a spontaneous event|não é meramente|não é um estado binário|não é um evento espontâneo|no es meramente|no es un estado binario|no es un evento espontáneo|\b(delve|tapestry|astronomical|unyielding|seamlessly|game-changer|supercharge|synergy|battle-tested|cutting-edge|world-class|indispensável|imprescindible)\b/i;
+
+  const filesToCheck = new Set<string>([
+    path.resolve(projectRoot, 'docs/README.md'),
+    path.resolve(projectRoot, 'public/docs/README.md'),
+  ]);
+
+  for (const lang of languages) {
+    for (const item of DOCS_INDEX[lang]) {
+      filesToCheck.add(path.resolve(projectRoot, 'docs', item.file));
+      filesToCheck.add(path.resolve(projectRoot, 'public/docs', lang, item.file));
+    }
+  }
+
+  for (const filePath of filesToCheck) {
+    const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+    for (let idx = 0; idx < lines.length; idx++) {
+      const line = lines[idx];
+      assert.ok(!headingEmojiRegex.test(line), `Decorative heading emoji at ${filePath}:${idx + 1}`);
+      assert.ok(!aiSlopRegex.test(line), `AI-slop phrasing at ${filePath}:${idx + 1}: ${line}`);
     }
   }
 });

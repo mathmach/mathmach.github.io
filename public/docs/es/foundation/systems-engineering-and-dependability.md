@@ -1,4 +1,4 @@
-# ⚙️ Ingeniería de Sistemas, Confiabilidad & Ciclos de Vida Sistémicos
+# Ingeniería de Sistemas, Confiabilidad & Ciclos de Vida Sistémicos
 
 Este documento formaliza la metodología de ingeniería de sistemas, la taxonomía de confiabilidad (*dependability*) y los procesos de ciclo de vida que rigen el sistema, basados en el estándar internacional **ISO/IEC/IEEE 15288:2015** y en el **INCOSE Systems Engineering Handbook**.
 
@@ -97,16 +97,16 @@ flowchart TD
 2. **Vista de Procesos (Concurrencia & Sincronización):** Aborda requisitos no funcionales como concurrencia, hilos de ejecución, mecanismos de comunicación y presupuestos de latencia. Representada por Diagramas de Secuencia, Actividades y Máquina de Estados UML.
 3. **Vista de Desarrollo (Organización Modular del Software):** Define la estructura de código, jerarquías de paquetes, capas internas y dependencias de compilación. Representada por Diagramas de Paquetes y Componentes UML.
 4. **Vista Física (Despliegue & Topología):** Detalla el mapeo de componentes de software a nodos de cómputo, clústeres de servidores, enlaces de red y entornos en la nube. Representada por Diagramas de Despliegue (Deployment) UML.
-5. **+1 Escenarios (Casos de Uso Operativos):** Recorridos operativos reales que validan e integran las otras cuatro vistas, garantizando que la arquitectura holística satisfaga las misiones del negocio. Representada por Diagramas de Casos de Uso UML.
+5. **+1 Escenarios (Casos de Uso Operativos):** Recorridos operativos reales que validan e integran las otras cuatro vistas, verificando que la arquitectura integrada satisfaga los requisitos operativos. Representada por Diagramas de Casos de Uso UML.
 
 ---
 
 ## 3. Taxonomía de Confiabilidad & Tolerancia a Fallos
 
-Los sistemas de software operan en entornos hostiles y falibles. La teoría de la confiabilidad (*dependability*), formalizada por Avizienis, Laprie, Randell y Landwehr (2004), proporciona la taxonomía fundamental para la resiliencia de sistemas.
+Los sistemas de software operan en entornos operativos propensos a fallos. La teoría de la confiabilidad (*dependability*), formalizada por Avizienis, Laprie, Randell y Landwehr (2004), proporciona la taxonomía fundamental para la resiliencia de sistemas.
 
 ### 3.1 La Cadena Fundamental de Amenazas
-Un fallo en un sistema no es un evento espontáneo; es la culminación de una cadena causal:
+Los fallos en sistemas siguen una cadena causal:
 
 $$\text{Fallo / Defecto (Fault)} \xrightarrow{\text{activación}} \text{Error (Error)} \xrightarrow{\text{propagación}} \text{Avería / Falla (Failure)}$$
 

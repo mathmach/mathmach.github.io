@@ -1,4 +1,4 @@
-# 🗄️ Persistencia Relacional, Almacenamiento CAS & Ciclos de Vida
+# Persistencia Relacional, Almacenamiento CAS & Ciclos de Vida
 
 Este documento especifica la arquitectura de persistencia y el modelo de Content-Addressable Storage (CAS).
 
@@ -15,7 +15,7 @@ En arquitecturas legacy, colecciones dinámicas y árboles jerárquicos a menudo
 ### 1.2 La Solución Relacional Normalizada
 - Las estructuras de dominio se modelan en tablas relacionales discretas y normalizadas, vinculadas mediante claves foráneas explícitas (`FOREIGN KEY`) con integridad referencial declarativa (`ON DELETE CASCADE` / `ON DELETE RESTRICT`).
 - Cada entidad mutable representa una fila independiente, lo que permite operaciones atómicas granulares con bloqueos a nivel de fila (*row-level locks*).
-- Las métricas de resumen y agregaciones aprovechan funciones nativas de base de datos (`SUM`, `COUNT`, `AVG`) en lugar de cargar árboles en bruto en la memoria de la aplicación.
+- Las métricas de resumen y agregaciones usan funciones nativas de base de datos (`SUM`, `COUNT`, `AVG`) en lugar de cargar árboles en bruto en la memoria de la aplicación.
 
 ---
 

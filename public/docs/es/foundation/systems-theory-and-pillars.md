@@ -1,4 +1,4 @@
-# 🏛️ Teoría General de Sistemas & Pilares de Ingeniería de Software
+# Teoría General de Sistemas & Pilares de Ingeniería de Software
 
 Este documento formaliza las bases sistémicas y los pilares centrales de ingeniería que fundamentan el diseño del software.
 
@@ -8,7 +8,7 @@ Este documento formaliza las bases sistémicas y los pilares centrales de ingeni
 
 - **Fundamentación Teórica:** Ludwig von Bertalanffy (1968) *General System Theory*; Norbert Wiener (1948) *Cybernetics*; Peter Checkland (1981) *Soft Systems Methodology (SSM)*.
 - **Formulación Socio-Técnica:** El software se modela como un **sistema socio-técnico abierto**. Operadores humanos desempeñan roles estratégicos, evaluativos y de toma de decisiones, mientras que subsistemas computacionales deterministas y autónomos ejecutan tareas operativas, analíticas y de transformación.
-- **Entropía & Negentropía (Entropía Negativa):** Procesos estocásticos, generativos o distribuidos introducen inherentemente entropía sistémica (deriva contextual, desincronización de estado, cargas útiles malformadas). El sistema computacional inyecta **negentropía** mediante:
+- **Entropía & Negentropía (Entropía Negativa):** Procesos estocásticos, generativos o distribuidos introducen entropía sistémica (deriva contextual, desincronización de estado, cargas útiles malformadas). El sistema computacional inyecta **negentropía** mediante:
   1. Contratos estrictos de validación de límites (esquemas inmutables en todos los perímetros).
   2. Registros de auditoría criptográficos para garantizar trazabilidad de estado.
   3. Quality gates automatizados que impiden el avance de artefactos corruptos o no conformes.
@@ -27,7 +27,7 @@ graph TD
     HCI --- GOV["6. Gobernanza, Seguridad & Ética<br/>Privacidad, Proveniencia & Auditabilidad"]
 ```
 
-1. **Teoría General de Sistemas (TGS):** Modelado holístico de los límites del sistema, entradas, salidas, subcomponentes y retroalimentación cibernética.
+1. **Teoría General de Sistemas (TGS):** Modelado sistémico de los límites del sistema, entradas, salidas, subcomponentes y retroalimentación cibernética.
 2. **Ingeniería de Requisitos (ISO/IEC/IEEE 29148:2018):**
    - Delimitación rigurosa entre el **Núcleo Indivisible** y extensiones modulares opcionales.
    - Requisitos atómicos y verificables formulados en términos conductuales testeables (`CUANDO... ENTONCES... Y`).

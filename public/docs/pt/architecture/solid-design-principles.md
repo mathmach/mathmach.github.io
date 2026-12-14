@@ -1,4 +1,4 @@
-# 🏛️ Guia de Princípios de Design SOLID
+# Guia de Princípios de Design SOLID
 
 Este documento estabelece a aplicação canônica dos cinco princípios **SOLID** (Martin, 2000; Liskov, 1987; Meyer, 1988) em toda a arquitetura de software. Todo componente, módulo, agregado e serviço deve cumprir estritamente estes mandatos.
 

@@ -1,4 +1,4 @@
-# 🌿 GitFlow & Modern Branching Strategy Handbook
+# GitFlow & Modern Branching Strategy Handbook
 
 ## Branching Topologies, Quality Defense-in-Depth & Release Predictability
 
@@ -28,7 +28,7 @@ Empirical software engineering research on distributed version control (Brun et 
 - **Textual Conflicts:** Concurrent edits to overlapping lines or AST regions, intercepted by standard diff algorithms.
 - **Higher-Order Semantic Conflicts:** Build and test regressions that occur when textual merges succeed cleanly, but inter-module behavioral assumptions diverge.
 
-Brun et al. (2011) observed that up to 33% of merge events harbor latent semantic or compilation conflicts that traditional VCS tools fail to detect proactively. Furthermore, as branch isolation time increases, unintegrated changes compound, multiplying cognitive resolution overhead.
+Brun et al. (2011) observed that up to 33% of merge events harbor latent semantic or compilation conflicts that traditional VCS tools fail to detect proactively. As branch isolation time increases, unintegrated changes compound, multiplying cognitive resolution overhead.
 
 To eliminate branch divergence while preserving verified correctness before code reaches production, this architecture adapts the canonical GitFlow model (Vincent Driessen, 2010) into **Ephemeral Feature Branching with Hard Gated Convergence**.
 
@@ -36,7 +36,7 @@ To eliminate branch divergence while preserving verified correctness before code
 
 ## 2. The Five GitFlow Invariants
 
-Every engineer and autonomous agent operating within this repository must adhere strictly to these five invariants:
+All repository workflows enforce five invariants:
 
 ### Invariant 1: Immutable Mainline (Zero Direct Push to Production)
 The `main` branch represents deployable, verified production software. Direct pushes (`git push origin main`) are strictly blocked via branch protection rules. All modifications must converge exclusively through reviewed, validated Pull Requests.
@@ -108,7 +108,7 @@ Quality engineering requires multi-layered defense. Relying solely on CI introdu
 - **Gates:**
   1. **Static Analysis & Type Verification:** Strict compilation without emissions.
   2. **Code Hygiene & Complexity:** Automated linter validation ensuring zero warnings or complexity threshold violations.
-  3. **Comprehensive Secret Scanning:** Standalone Gitleaks binary scans the **entire commit history** (`gitleaks git --no-banner --redact`). Committing a secret and deleting it in a subsequent commit remains a critical vulnerability intercepted by this historical gate.
+  3. **Full-History Secret Scanning:** Standalone Gitleaks binary scans the **entire commit history** (`gitleaks git --no-banner --redact`). Committing a secret and deleting it in a subsequent commit remains a critical vulnerability intercepted by this historical gate.
   4. **Automated Test Execution:** Runs Unit and Integration suites with 100% pass mandate.
   5. **Build Verification:** Compiles production bundle to verify asset resolution, bundling trees, and minification.
 

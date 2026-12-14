@@ -1,6 +1,6 @@
-# 🛡️ Engineering Quality Invariants & Quality Ratchets
+# Engineering Quality Invariants & Quality Ratchets
 
-This document codifies the mandatory quality standards, automated ratchets, and architectural invariants governing this repository. Every human contributor and AI agent must adhere strictly to these rules on every commit.
+This document codifies the mandatory quality standards, automated ratchets, and architectural invariants governing this repository. All contributions to this repository must satisfy these checks on every commit.
 
 ---
 
@@ -111,4 +111,60 @@ npm run check:fallback-debt
 # 5. Automated Tests: 100% passing test suite with ratchet coverage floor
 npm test
 ```
+
+---
+
+## 8. Zero Knowledge Duplication (DRY Principle)
+
+> *"Every piece of knowledge must have a single, unambiguous, authoritative representation within a system."* — Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1999)
+
+Code duplication is the single most pervasive vector for **inconsistency faults** (Avizienis et al., 2004). When a domain rule, algorithm, or data transformation exists in $n$ identical copies, a corrective change applied to fewer than $n$ sites produces a **divergence fault**, a latent defect whose activation probability approaches certainty as system evolution continues. Empirical clone-detection research (Roy, Cordy & Koschke, 2009; Kamiya et al., 2002) demonstrates that duplicated fragments account for 5–20% of large codebases and are responsible for a disproportionate share of regression defects.
+
+### 8.1 Theoretical Foundation
+
+The DRY principle is grounded in **information-theoretic redundancy minimization** and Myers' coupling taxonomy:
+
+- **Single Point of Truth (SPOT):** Every discrete piece of domain knowledge (business rules, validation constraints, transformation formulas, and configuration schemas) must be defined exactly once. All consumers reference that canonical definition.
+- **Coupling Amplification:** Duplicated logic creates **content coupling** (Myers, 1978), the strongest and most harmful form of inter-module dependency. A change to the duplicated knowledge requires coordinated modifications across all copies, violating the **Open/Closed Principle** and increasing the system's **Instability metric** ($I = C_e / (C_a + C_e)$, Martin 1995).
+- **Entropy Accumulation:** Each duplication site increases the system's **configuration entropy**, defined as the number of independent locations where a single logical fact can diverge. The probability of at least one divergence after $k$ independent maintenance events across $n$ copies is:
+
+$$P(\text{divergence}) = 1 - \left(\frac{1}{n}\right)^{k-1}$$
+
+This converges to $1.0$ rapidly, making duplication an inevitable source of defects over time.
+
+### 8.2 Architectural Mandate
+
+1. **Domain Rules:** Business invariants, validation predicates, and calculation formulas must exist in exactly one domain module. Presentation layers, API schemas, and persistence mappers reference the canonical source and never redefine it.
+2. **Data Transformation Pipelines:** Mapping logic between layers (DTO $\leftrightarrow$ Entity, Entity $\leftrightarrow$ ViewModel) must be centralized in dedicated mapper functions or adapter classes. Inline ad-hoc transformations duplicated across controllers or resolvers are prohibited.
+3. **Configuration & Constants:** Magic numbers, string literals, regex patterns, and threshold values must reside in typed constant modules or validated environment schemas. Scattering identical literals across files is prohibited.
+4. **Type Definitions & Contracts:** Shared data shapes (API contracts, event schemas, message payloads) must be defined once in a shared contract package. Consumer-side redefinitions or manual interface mirroring are prohibited.
+
+### 8.3 Quantitative Thresholds
+
+| Metric | Ceiling | Tool (multi-language) |
+| :--- | :--- | :--- |
+| **Type-1 Clones (exact textual)** | $0$ | jscpd (JS/TS/Python/C#), PMD CPD (Java/Kotlin/C#), Simian (multi-lang) |
+| **Type-2 Clones (renamed identifiers)** | $0$ | jscpd (`--min-tokens 50`), PMD CPD, SonarQube |
+| **Type-3 Clones (gapped / near-miss)** | $\le 2\%$ of total LOC | SonarQube, NiCad (multi-lang) |
+| **Duplicated constant literals** | $0$ | Biome/ESLint (JS/TS), Roslyn Analyzers (C#), detekt (Kotlin), Ruff/Pylint (Python) |
+| **Cross-package type redefinitions** | $0$ | Manual review, Knip (JS/TS), ArchUnit (Java/Kotlin), NDepend (C#) |
+
+### 8.4 Strict Anti-Patterns
+
+- **Copy-Paste Reuse:** Duplicating a function body across modules instead of extracting to a shared utility with explicit import. This is the primary vector for divergence faults.
+- **Parallel Hierarchies:** Maintaining isomorphic class trees (e.g., `UserDTO`, `UserResponse`, `UserViewModel`) where each class redefines the same field set with trivial variations. Consolidate via mapped types, generics, or shared base contracts.
+- **Shotgun Constants:** Embedding the same magic number, regex pattern, or configuration string across multiple files. A single correction site missed produces silent behavioral inconsistency.
+- **Schema Echo:** Manually redefining API response shapes, database column types, or event payload structures in consumer code instead of importing from the authoritative contract definition.
+- **Test Fixture Sprawl:** Duplicating complex object construction logic across test files instead of centralizing in shared fixture factories or builder utilities.
+
+### 8.5 Canonical Remediation Strategies
+
+| Duplication Pattern | Remediation |
+| :--- | :--- |
+| Identical function bodies | Extract to shared module; import at all call sites |
+| Isomorphic type definitions | Single source contract + mapped/derived types |
+| Repeated validation predicates | Domain predicate function; reference from all layers |
+| Scattered literal constants | Typed constant module or validated env schema |
+| Duplicated test object construction | Builder pattern or shared fixture factory |
+| Cross-layer mapping logic | Dedicated mapper/adapter with single ownership |
 

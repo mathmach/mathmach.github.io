@@ -1,6 +1,6 @@
-# 📡 Observability, Distributed Telemetry & Evidence-Based Decision Making
+# Observability, Distributed Telemetry & Evidence-Based Decision Making
 
-This document formalizes the architectural patterns, telemetry pipelines, and empirical decision frameworks used to guarantee software reliability, operational transparency, and continuous resilience in mission-critical distributed systems.
+This document formalizes the architectural patterns, telemetry pipelines, and empirical decision frameworks used to guarantee software reliability, operational transparency, and continuous resilience in production distributed systems.
 
 ---
 
@@ -108,7 +108,7 @@ flowchart TD
 ---
 
 ### 2.5 Dynamic Telemetry Sampling (Head vs. Tail-Based)
-- **Problem:** Uniform 100% trace sampling across high-throughput distributed systems consumes astronomical network bandwidth and petabytes of unnecessary storage for healthy $200\text{ OK}$ requests.
+- **Problem:** Uniform 100% trace sampling across high-throughput distributed systems consumes prohibitive network bandwidth and petabytes of unnecessary storage for healthy $200\text{ OK}$ requests.
 - **Solution:** Telemetry collectors employ **Tail-Based Sampling**:
   - Ingestion collectors buffer span DAGs in local memory until request completion.
   - Traces containing unhandled errors ($5\text{xx}$), circuit breaker trips, or latencies exceeding the $\mathcal{P}_{95}$ threshold are retained at **100% sampling rate**.
@@ -119,7 +119,7 @@ flowchart TD
 ## 3. Evidence-Based Decision Engineering Patterns
 
 ### 3.1 Quantitative Reliability Contracts: SLI, SLO & Error Budgets (Google SRE)
-Reliability is not a binary state; it is an empirical probability distribution bounded by quantitative thresholds:
+Reliability is modeled as an empirical probability distribution bounded by quantitative thresholds:
 
 1. **Service Level Indicator (SLI):** A formally computed metric ratio defining acceptable service behavior:
    $$\text{SLI} = \frac{\sum \text{Successful Events}}{\sum \text{Valid Events}} \times 100\%$$
@@ -147,7 +147,7 @@ Reliability is not a binary state; it is an empirical probability distribution b
 ---
 
 ### 3.3 Architectural Decision Records (ADRs) as Empirical Proofs (Nygard, 2011)
-Architectural changes must never occur on intuitive whim. Every structural evolution, framework adoption, or boundary refactor requires a version-controlled ADR documenting:
+Structural changes, framework adoptions, and boundary refactors require a version-controlled ADR backed by empirical evidence (see [`agentic-engineering-and-adr-governance.md`](./agentic-engineering-and-adr-governance.md) for the MADR/ISO 42010 lifecycle and Pugh trade-off protocol):
 1. **Status:** Proposed, Accepted, Rejected, Deprecated, Superseded.
 2. **Context:** The technical problem and empirical measurements (profiler flame graphs, Little's Law queue metrics, network bottlenecks) necessitating change.
 3. **Decision & Invariants:** The exact architectural pattern, module boundaries, and interfaces selected.
@@ -166,13 +166,13 @@ Architectural changes must never occur on intuitive whim. Every structural evolu
 
 ## 4. Architectural Invariants & Anti-Patterns
 
-### ✅ Mandatory Engineering Invariants
+### Mandatory Engineering Invariants
 1. **Zero Uninstrumented Inbound Boundaries:** Every external entry point (HTTP, gRPC, WebSocket, Queue consumer) must automatically initialize a W3C trace span.
 2. **Zero Unstructured Text Logging:** Logs must be emitted strictly as structured JSON with mandatory `trace_id`, `service.name`, and severity level.
 3. **Percentile-Driven SLA Verification:** Performance reports must exclusively cite $\mathcal{P}_{50}$, $\mathcal{P}_{95}$, $\mathcal{P}_{99}$, and $\mathcal{P}_{99.9}$. Arithmetic means are forbidden.
 4. **Actionable Alerting Contract:** An alert must never trigger unless it represents an immediate threat to the SLO and contains a linked, verified runbook for operational remediation.
 
-### 🚫 Prohibited Anti-Patterns
+### Prohibited Anti-Patterns
 - **The Metric Graveyard:** Emitting hundreds of ad-hoc gauges and counters that no dashboard visualizes and no alert checks.
 - **Blind Try-Catch Telemetry Suppression:** Catching exceptions to return a default null object without incrementing error counters or logging trace context.
 - **Static Averages Fallacy:** Claiming "average API response time is 80ms" while the 99th percentile suffers a 4-second timeout due to garbage collection stops.
@@ -180,7 +180,7 @@ Architectural changes must never occur on intuitive whim. Every structural evolu
 
 ---
 
-## 5. Academic & Seminal References
+## 5. Academic & Primary References
 
 - **Allspaw, J. (2012).** *Blameless Post-Mortems and a Just Culture*. Etsy Code as Craft.
 - **Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016).** *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media. ISBN: 978-1491929124.

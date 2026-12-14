@@ -1,6 +1,6 @@
-# 🛡️ Invariantes de Calidad de Ingeniería & Trinquetes de Calidad
+# Invariantes de Calidad de Ingeniería & Trinquetes de Calidad
 
-Este documento codifica los estándares obligatorios de calidad, trinquetes automatizados e invariantes arquitectónicos que rigen este repositorio. Todo colaborador humano y agente de IA debe cumplir estrictamente estas reglas en cada commit.
+Este documento codifica los estándares obligatorios de calidad, trinquetes automatizados e invariantes arquitectónicos que rigen este repositorio. Todas las contribuciones al repositorio deben satisfacer estas verificaciones en cada commit.
 
 ---
 
@@ -118,15 +118,15 @@ npm test
 
 > *"Todo conocimiento debe poseer una única representación, no ambigua y autoritativa dentro de un sistema."* — Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1999)
 
-La duplicación de código es el vector más difundido de **fallas de inconsistencia** (Avizienis et al., 2004). Cuando una regla de dominio, algoritmo o transformación de datos existe en $n$ copias idénticas, una corrección aplicada en menos de $n$ sitios produce una **falla de divergencia** — un defecto latente cuya probabilidad de activación converge hacia la certeza a medida que el sistema evoluciona. Investigaciones empíricas de detección de clones (Roy, Cordy & Koschke, 2009; Kamiya et al., 2002) demuestran que los fragmentos duplicados representan entre el 5–20% de las grandes bases de código y son responsables de una proporción desproporcionada de defectos de regresión.
+La duplicación de código es el vector más difundido de **fallas de inconsistencia** (Avizienis et al., 2004). Cuando una regla de dominio, algoritmo o transformación de datos existe en $n$ copias idénticas, una corrección aplicada en menos de $n$ sitios produce una **falla de divergencia**, un defecto latente cuya probabilidad de activación converge hacia la certeza a medida que el sistema evoluciona. Investigaciones empíricas de detección de clones (Roy, Cordy & Koschke, 2009; Kamiya et al., 2002) demuestran que los fragmentos duplicados representan entre el 5–20% de las grandes bases de código y son responsables de una proporción desproporcionada de defectos de regresión.
 
 ### 8.1 Fundamento Teórico
 
 El principio DRY se fundamenta en la **minimización de redundancia informacional** y la taxonomía de acoplamiento de Myers:
 
-- **Punto Único de Verdad (SPOT):** Cada pieza discreta de conocimiento de dominio — una regla de negocio, una restricción de validación, una fórmula de transformación, un esquema de configuración — debe definirse exactamente una vez. Todos los consumidores referencian esa definición canónica.
-- **Amplificación de Acoplamiento:** La lógica duplicada crea **acoplamiento de contenido** (Myers, 1978) — la forma más fuerte y perjudicial de dependencia entre módulos. Un cambio en el conocimiento duplicado requiere modificaciones coordinadas en todas las copias, violando el **Principio Abierto/Cerrado** y aumentando la **métrica de Inestabilidad** del sistema ($I = C_e / (C_a + C_e)$, Martin 1995).
-- **Acumulación de Entropía:** Cada sitio de duplicación incrementa la **entropía de configuración** del sistema — el número de ubicaciones independientes donde un mismo hecho lógico puede divergir. La probabilidad de al menos una divergencia después de $k$ eventos de mantenimiento independientes en $n$ copias es:
+- **Punto Único de Verdad (SPOT):** Cada pieza discreta de conocimiento de dominio (reglas de negocio, restricciones de validación, fórmulas de transformación y esquemas de configuración) debe definirse exactamente una vez. Todos los consumidores referencian esa definición canónica.
+- **Amplificación de Acoplamiento:** La lógica duplicada crea **acoplamiento de contenido** (Myers, 1978), la forma más fuerte y perjudicial de dependencia entre módulos. Un cambio en el conocimiento duplicado requiere modificaciones coordinadas en todas las copias, violando el **Principio Abierto/Cerrado** y aumentando la **métrica de Inestabilidad** del sistema ($I = C_e / (C_a + C_e)$, Martin 1995).
+- **Acumulación de Entropía:** Cada sitio de duplicación incrementa la **entropía de configuración** del sistema, es decir, el número de ubicaciones independientes donde un mismo hecho lógico puede divergir. La probabilidad de al menos una divergencia después de $k$ eventos de mantenimiento independientes en $n$ copias es:
 
 $$P(\text{divergencia}) = 1 - \left(\frac{1}{n}\right)^{k-1}$$
 
@@ -134,7 +134,7 @@ Esto converge a $1.0$ rápidamente, haciendo de la duplicación una fuente inevi
 
 ### 8.2 Mandato Arquitectónico
 
-1. **Reglas de Dominio:** Invariantes de negocio, predicados de validación y fórmulas de cálculo deben existir en exactamente un módulo de dominio. Capas de presentación, esquemas de API y mapeadores de persistencia referencian la fuente canónica — jamás la redefinen.
+1. **Reglas de Dominio:** Invariantes de negocio, predicados de validación y fórmulas de cálculo deben existir en exactamente un módulo de dominio. Capas de presentación, esquemas de API y mapeadores de persistencia referencian la fuente canónica y jamás la redefinen.
 2. **Pipelines de Transformación de Datos:** La lógica de mapeo entre capas (DTO $\leftrightarrow$ Entidad, Entidad $\leftrightarrow$ ViewModel) debe centralizarse en funciones de mapeo dedicadas o clases adaptadoras. Transformaciones inline ad-hoc duplicadas entre controladores o resolvers están prohibidas.
 3. **Configuración y Constantes:** Números mágicos, literales de cadena, patrones regex y valores umbral deben residir en módulos de constantes tipadas o esquemas de ambiente validados. Dispersar literales idénticos entre archivos está prohibido.
 4. **Definiciones de Tipo y Contratos:** Shapes de datos compartidos (contratos de API, esquemas de eventos, payloads de mensajería) deben definirse una vez en un paquete de contrato compartido. Redefiniciones del lado consumidor o espejado manual de interfaces están prohibidos.

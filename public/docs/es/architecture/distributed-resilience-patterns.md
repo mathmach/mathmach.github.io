@@ -1,4 +1,4 @@
-# 🛡️ Sistemas Distribuidos & Patrones de Resiliencia
+# Sistemas Distribuidos & Patrones de Resiliencia
 
 Este documento especifica los patrones de ingeniería de software para garantizar consistencia eventual, aislamiento de fallos y protección de recursos en arquitecturas asíncronas y distribuidas.
 
@@ -64,7 +64,7 @@ graph TD
   1. **Fase 1 (Hold, transacción ACID rápida ~5ms):** Valida el saldo o capacidad disponible y confirma un registro de reserva con estado `HELD`. La transacción de base de datos se cierra de inmediato.
   2. **Ejecución Asíncrona:** Los workers en segundo plano ejecutan la tarea fuera de cualquier transacción abierta en la base de datos.
   3. **Fase 2a (Settle, transacción ACID rápida ~5ms):** Tras una finalización exitosa, una transacción atómica cambia el estado a `SETTLED` y descuenta definitivamente la cuota consumida.
-  4. **Fase 2b (Liberación Compensatoria):** En caso de fallo o tiempo de espera de la tarea, el estado pasa a `RELEASED`, desbloqueando la capacidad reservada sin penalización.
+  4. **Fase 2b (Liberación Compensatoria):** En caso de fallo o tiempo de espera de la tarea, el estado pasa a `RELEASED`, liberando la capacidad reservada sin penalización.
 
 ---
 

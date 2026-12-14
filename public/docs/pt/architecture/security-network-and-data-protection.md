@@ -1,4 +1,4 @@
-# 🛡️ Segurança de Rede, Blindagem de Aplicação & Prevenção de Vazamento de Dados (DLP)
+# Segurança de Rede, Blindagem de Aplicação & Prevenção de Vazamento de Dados (DLP)
 
 Este documento codifica os controles arquiteturais de segurança, fronteiras criptográficas, invariantes de defesa em profundidade de rede e mecanismos de Prevenção de Vazamento de Dados (DLP) que regem sistemas em produção.
 
@@ -134,7 +134,7 @@ Antes de publicar novas fronteiras de rede ou fluxos de persistência, component
 ### Invariantes Obrigatórios
 1. **Zero Confiança Implícita na Rede:** Toda aresta interna e externa exige criptografia (`TLS 1.3` / `mTLS`) e verificação criptográfica explícita de identidade.
 2. **Zero Segredos ou PII em Claro em Artefatos e Logs:** Credenciais nunca residem no controle de versão ou camadas de imagem; pipelines de telemetria mascaram campos restritos antes da emissão.
-3. **Autorização Fail-Closed:** Credenciais ausentes, malformadas ou expiradas encerram o fluxo com `401`/`403` explícito — nunca recorrem a perfis anônimos ou padrão.
+3. **Autorização Fail-Closed:** Credenciais ausentes, malformadas ou expiradas encerram o fluxo com `401`/`403` explícito; nunca recorrem a perfis anônimos ou padrão.
 4. **Mediação por Tenant e Propriedade:** Toda leitura ou escrita de estado pertencente a um tenant vincula estruturalmente o identificador autenticado.
 
 ### Anti-Padrões Proibidos
@@ -145,7 +145,7 @@ Antes de publicar novas fronteiras de rede ou fluxos de persistência, component
 
 ---
 
-## 7. Referências Acadêmicas & Seminais
+## 7. Referências Acadêmicas & Primárias
 
 - **NIST SP 800-207 (Rose, S., Borchert, O., Mitchell, S., & Connelly, S., 2020).** *Zero Trust Architecture*. National Institute of Standards and Technology. DOI: `10.6028/NIST.SP.800-207`.
 - **NIST SP 800-57 Part 1 Rev. 5 (Barker, E., 2020).** *Recommendation for Key Management: General*. National Institute of Standards and Technology. DOI: `10.6028/NIST.SP.800-57pt1r5`.

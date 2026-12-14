@@ -1,4 +1,4 @@
-# 🗄️ Persistência Relacional, Armazenamento CAS & Ciclos de Vida
+# Persistência Relacional, Armazenamento CAS & Ciclos de Vida
 
 Este documento especifica a arquitetura de persistência e o modelo de Content-Addressable Storage (CAS).
 

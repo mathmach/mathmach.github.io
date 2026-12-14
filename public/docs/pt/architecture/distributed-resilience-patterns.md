@@ -1,4 +1,4 @@
-# 🛡️ Sistemas Distribuídos & Padrões de Resiliência
+# Sistemas Distribuídos & Padrões de Resiliência
 
 Este documento especifica os padrões de engenharia de software para garantir consistência eventual, isolamento de falhas e proteção de recursos em arquiteturas assíncronas e distribuídas.
 
@@ -64,7 +64,7 @@ graph TD
   1. **Fase 1 (Hold, transação ACID rápida ~5ms):** Valida saldo ou capacidade disponível e confirma um registro de reserva com status `HELD`. A transação fecha imediatamente.
   2. **Execução Assíncrona:** Workers em background realizam o processamento totalmente fora de qualquer transação aberta no banco de dados.
   3. **Fase 2a (Settle, transação ACID rápida ~5ms):** Após conclusão bem-sucedida, uma transação atômica transiciona o status para `SETTLED` e deduz definitivamente a cota consumida.
-  4. **Fase 2b (Liberação Compensatória):** Em caso de falha ou timeout da tarefa, o status muda para `RELEASED`, desbloqueando a capacidade reservada sem penalidades.
+  4. **Fase 2b (Liberação Compensatória):** Em caso de falha ou timeout da tarefa, o status muda para `RELEASED`, liberando a capacidade reservada sem penalidades.
 
 ---
 

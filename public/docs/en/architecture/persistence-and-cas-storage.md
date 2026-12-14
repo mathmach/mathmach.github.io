@@ -1,4 +1,4 @@
-# 🗄️ Relational Persistence, CAS Storage & Lifecycles
+# Relational Persistence, CAS Storage & Lifecycles
 
 This document specifies the persistence architecture and Content-Addressable Storage (CAS) model.
 
@@ -15,7 +15,7 @@ In legacy architectures, dynamic collections and hierarchical trees are often se
 ### 1.2 The Normalized Relational Solution
 - Domain structures are modeled into normalized, discrete relational tables linked by explicit foreign keys (`FOREIGN KEY`) with declarative referential integrity (`ON DELETE CASCADE` / `ON DELETE RESTRICT`).
 - Each mutable entity represents an independent row, enabling granular atomic operations with row-level locks.
-- Summary metrics and aggregations leverage native database functions (`SUM`, `COUNT`, `AVG`) rather than loading raw trees into application memory.
+- Summary metrics and aggregations use native database functions (`SUM`, `COUNT`, `AVG`) rather than loading raw trees into application memory.
 
 ---
 

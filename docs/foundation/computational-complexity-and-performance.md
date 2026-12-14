@@ -1,4 +1,4 @@
-# ⚡ Computational Complexity & Algorithmic Performance Engineering
+# Computational Complexity & Algorithmic Performance Engineering
 
 This document establishes the mathematical, asymptotic, and hardware-sympathetic foundations governing computation across this system. Every algorithm, data structure, and processing pipeline must be justified through formal complexity bounds and hardware efficiency principles.
 
@@ -21,7 +21,7 @@ f(n) = ω(g(n))    <=>  lim_{n \to \infty} f(n) / g(n) = \infty                 
 
 | Order | Common Name | Operation Count ($n = 10^3$) | Operation Count ($n = 10^6$) | Architectural Verdict |
 | :--- | :--- | :--- | :--- | :--- |
-| $\mathcal{O}(1)$ | Constant | $1$ | $1$ | **Gold Standard:** Direct indexing, hash lookups, stack push/pop. |
+| $\mathcal{O}(1)$ | Constant | $1$ | $1$ | **Optimal:** Direct indexing, hash lookups, stack push/pop. |
 | $\mathcal{O}(\log n)$ | Logarithmic | $\approx 10$ | $\approx 20$ | **Scalability Ideal:** B-Trees, binary search, skip lists, heaps. |
 | $\mathcal{O}(n)$ | Linear | $1,000$ | $1,000,000$ | **Baseline Acceptable:** Single-pass streaming, batch traversal. |
 | $\mathcal{O}(n \log n)$ | Linearithmic | $\approx 10,000$ | $\approx 20,000,000$ | **Optimal Comparison Sorting:** Merge sort, timsort, quicksort (avg). |
@@ -32,7 +32,7 @@ f(n) = ω(g(n))    <=>  lim_{n \to \infty} f(n) / g(n) = \infty                 
 
 ## 2. The Logarithmic Paradigm: $\mathcal{O}(\log n)$ in Modern Systems
 
-The logarithmic growth curve is the cornerstone of scalable computational architecture. An algorithm of order $\mathcal{O}(\log_2 n)$ doubles its required operations only when the problem size squares ($n \to n^2$).
+The logarithmic growth curve underpins scalable indexing and search structures. An algorithm of order $\mathcal{O}(\log_2 n)$ doubles its required operations only when the problem size squares ($n \to n^2$).
 
 $$\log_2(10^3) \approx 10 \quad \vert \quad \log_2(10^6) \approx 20 \quad \vert \quad \log_2(10^9) \approx 30 \quad \vert \quad \log_2(10^{12}) \approx 40$$
 
@@ -71,7 +71,7 @@ The theoretical speedup $S$ of a program on $s$ processors is strictly limited b
 
 $$S(s) = \frac{1}{(1 - p) + \frac{p}{s}}$$
 
-- **The Serial Bottleneck:** If $5\%$ of an application is inherently sequential ($p = 0.95$), the maximum theoretical speedup with **infinite processors** ($s \to \infty$) is bounded by:
+- **The Serial Bottleneck:** If $5\%$ of an application is strictly sequential ($p = 0.95$), the maximum theoretical speedup with **infinite processors** ($s \to \infty$) is bounded by:
   $$S_{\max} = \frac{1}{1 - 0.95} = 20\times$$
   Adding more CPU cores or cluster nodes yields rapidly diminishing returns.
 

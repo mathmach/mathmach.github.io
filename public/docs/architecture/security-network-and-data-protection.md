@@ -1,4 +1,4 @@
-# 🛡️ Network Security, Application Hardening & Data Leak Prevention
+# Network Security, Application Hardening & Data Leak Prevention
 
 This document codifies the architectural security controls, cryptographic boundaries, network defense-in-depth invariants, and Data Leak Prevention (DLP) mechanisms governing production systems.
 
@@ -134,7 +134,7 @@ Before shipping new network boundaries or storage integrations, components are e
 ### Mandatory Engineering Invariants
 1. **Zero Implicit Network Trust:** Every internal and external transport edge requires encryption (`TLS 1.3` / `mTLS`) and explicit cryptographic identity verification.
 2. **Zero Plaintext Secrets or PII in Artifacts & Logs:** Secrets never reside in source control or container layers; telemetry pipelines redact restricted fields prior to emission.
-3. **Fail-Closed Authorization Boundaries:** Missing, malformed, or expired credentials unconditionally terminate execution with explicit `401`/`403` errors—never silently falling back to anonymous or default admin roles.
+3. **Fail-Closed Authorization Boundaries:** Missing, malformed, or expired credentials unconditionally terminate execution with explicit `401`/`403` errors; never silently falling back to anonymous or default admin roles.
 4. **Tenant & Object Ownership Mediation:** Every database read or write of tenant-owned state structurally binds the authenticated principal identifier.
 
 ### Prohibited Anti-Patterns
@@ -145,7 +145,7 @@ Before shipping new network boundaries or storage integrations, components are e
 
 ---
 
-## 7. Academic & Seminal References
+## 7. Academic & Primary References
 
 - **NIST SP 800-207 (Rose, S., Borchert, O., Mitchell, S., & Connelly, S., 2020).** *Zero Trust Architecture*. National Institute of Standards and Technology. DOI: `10.6028/NIST.SP.800-207`.
 - **NIST SP 800-57 Part 1 Rev. 5 (Barker, E., 2020).** *Recommendation for Key Management: General*. National Institute of Standards and Technology. DOI: `10.6028/NIST.SP.800-57pt1r5`.

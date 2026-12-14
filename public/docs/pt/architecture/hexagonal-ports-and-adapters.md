@@ -1,4 +1,4 @@
-# 🔌 Arquitetura Hexagonal: Portas, Adaptadores & Contratos
+# Arquitetura Hexagonal: Portas, Adaptadores & Contratos
 
 Este documento define os princípios centrais da **Arquitetura Hexagonal (Ports & Adapters)** e os limites padronizados de contratos.
 

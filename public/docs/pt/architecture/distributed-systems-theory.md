@@ -1,4 +1,4 @@
-# 🌐 Fundamentos Teóricos de Sistemas Distribuídos
+# Fundamentos Teóricos de Sistemas Distribuídos
 
 Este documento estabelece os princípios científicos, teoremas de impossibilidade e modelos formais de consistência que regem a computação distribuída, a comunicação em rede e a coordenação multinó.
 
